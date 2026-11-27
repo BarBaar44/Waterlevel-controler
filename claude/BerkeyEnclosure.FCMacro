@@ -1,22 +1,43 @@
 # -*- coding: utf-8 -*-
 # Berkey fill controller: printed enclosure for the rev G carrier board
-# (130 x 80 mm, relays on the board, 28 Sep 2026)
+# (130 x 80 mm, relays on the board)
 #
 # Run in FreeCAD: Macro > Macros... > select this file > Execute.
 # Every dimension is in the PARAMETERS block. Change a number, run again,
-# and the Base and Lid objects are rebuilt in a fresh document.
+# and the Base and Lid objects are rebuilt in a fresh document. Warnings
+# (clashes, tight spots) appear in the Report view.
 #
-# Board coordinates follow claude/NETLIST.md: millimetres from the board's
-# bottom left corner, X to the right, Y up, as seen in the EasyEDA top view.
-# All field wiring leaves on the top edge (J2, J3, J4, J5, J9); DC2 is on
-# the right edge. The relays are on the board, so there is no relay bay.
+# Board coordinates follow claude/NETLIST.md section 3: millimetres from
+# the board's bottom left corner, X to the right, Y up, as seen in the
+# EasyEDA top view. All field wiring leaves through the top wall (J2, J3,
+# J4, J5, J9); DC2 is on the right edge.
 #
-# 3 Oct 2026: one spare M12 hole on the right wall, level with J9, for a
-# future backup solenoid wired in parallel with the valve's open winding
-# (J9 OPEN and COM, twin ferrules). Fit a blanking plug until it is used.
-# It is on the right wall because the top wall has no room left: between
-# J5 and J9 two M12 locknuts would clash, and right of J9 the hole would
-# cut into the corner screw boss.
+# History
+# 3 Oct 2026   first version with glands, DC2 tube, corner screw bosses.
+# 27 Oct 2026  tilted ventilation slots in the walls, never in the lid.
+# 30 Oct 2026  measured on board 1: DC2 hole centre 6.5 above the board,
+#              LM2596 14, ESP32 16.5, board holes 3.0. Engraved labels.
+# 30 Oct 2026  first test print. The PSU plug is right-angled and stays,
+#              so the DC2 tube is gone and the board sits 0.5 mm from the
+#              right wall (DC2's face is flush with the board edge,
+#              checked). Solenoid shares the valve cable through the J9
+#              gland, so the right wall gland is gone.
+# 30 Oct 2026  made tight. Gaps around the board cut to 1 / 0.5 / 1 / 12,
+#              height cut by 12 mm. The lid now snaps on (four flexing
+#              tabs with hooks into grooves in the walls), so the corner
+#              screw bosses that forced the wide gaps are gone. Gland
+#              holes lowered: bottom edge 4.5 mm above the inside floor.
+#              Labels moved to the lid top, because the lowered glands
+#              cover the old label line on the wall. Mounting ears
+#              replaced by two countersunk holes in the floor.
+# 30 Oct 2026  gland nuts measured 5 mm deep inside: GAP_T 12 -> 8.
+# 30 Oct 2026  box gets taped to the cupboard: floor mounting holes off.
+# 31 Oct 2026  second test print (PLA) fits well. Too tight for ferrules
+#              on the cable side: GAP_T 8 -> 13.
+# 30 Oct 2026  "Berkey Water Filler" title on the lid. Font search now
+#              falls back to FreeCAD's own font and any system bold font,
+#              and the Report view says which font was used and how many
+#              labels were engraved (the first print came out unlabelled).
 
 import FreeCAD as App
 import Part
@@ -28,81 +49,138 @@ V = App.Vector
 # Board
 PCB_W, PCB_D, PCB_T = 130.0, 80.0, 1.6
 PCB_HOLES = [(4, 4), (126, 4), (4, 76), (126, 76)]
+PCB_HOLE_D = 3.0          # measured. Tight for M3: ream to 3.2 or use M2.5
 
-# Space between board edge and inner wall. The top carries every cable,
-# so it gets room to bend a wire into a terminal. Left and bottom must be
-# at least 8.5 so the board clears the lid screw bosses in the corners.
-# The right side holds the DC2 plug tube and the spare solenoid gland.
-GAP_L, GAP_B = 9.0, 9.0
-GAP_R, GAP_T = 10.0, 18.0
+# Part heights above the board's top face, measured 30 Oct 2026
+JACK_Z_MEASURED = 6.5
+LM2596_H = 14.0
+ESP32_H = 16.5            # tallest part; sets the inside height
+RELAY_H = 15.5
 
-# Extra modules on printed standoffs, off the carrier board. Empty since
-# rev G put the relays on the board. Format, if ever needed again:
-# (name, (x, y) lower left in board coordinates, (w, d), [holes relative
-#  to that corner], standoff height, standoff hole, module height)
-SUBBOARDS = []
-SUB_STANDOFF_OD = 6.0
+# Space between board edge and inner wall. Left, right and bottom are as
+# tight as printing allows. The top holds the gland nuts (5 mm deep,
+# measured) and the fan-out of the cores into the terminals. The terminal
+# bodies end 4 mm inside the board edge (Y 76), so wall to terminal face
+# is GAP_T + 4: with 13 that leaves 12 mm between nut and terminal for the
+# cores and ferrules (8 was too tight on the 31 Oct print). The macro
+# warns below TERMINAL_ROOM_MIN.
+GAP_L, GAP_R = 1.0, 0.5   # right: DC2's face to the wall
+GAP_B, GAP_T = 1.0, 13.0
 
 # Shell
 WALL = 2.5
 FLOOR = 2.5
-CORNER_R = 5.0            # outside corner radius
+CORNER_R = 4.0            # outside corner radius. Inside radius is
+                          # CORNER_R - WALL; with GAP_R 0.5 and GAP_B 1
+                          # it must stay small or the board corner hits
+                          # the rounding (the macro checks)
 
 # Board standoffs, printed into the floor
-STANDOFF_H = 6.0          # floor to underside of the board
-STANDOFF_OD = 8.0         # 2 mm wall around a 4.0 mm hole for the M3 x L5 x OD4.2 inserts
-STANDOFF_HOLE = 4.0       # M3 x L5 x OD4.2 heat-set insert (2.5 for a self-tapping M3)
+STANDOFF_H = 5.0          # floor to underside of the board. Trimmed
+                          # leads stick out about 3 mm
+STANDOFF_OD = 8.0
+STANDOFF_HOLE = 4.0       # M3 x L5 x OD4.2 heat-set insert
 
-# Height. Tallest part is the LM2596 module in its socket. MEASURE IT:
-# socket height + module height, then add a few mm.
-CLEAR_ABOVE_PCB = 30.0
+# Air above the tallest part (ESP32) up to the underside of the lid
+CLEAR_ABOVE_TALLEST = 2.0
 
-# Lid
-LID_T = 3.0
-LIP_H = 4.0               # locating lip that drops inside the walls
-LIP_T = 1.6
-LIP_CLEAR = 0.3           # per side, between lip and wall
-BOSS_R = 4.5              # lid screw bosses, in the four inner corners
-BOSS_HOLE = 4.0           # M3 x L5 x OD4.2 heat-set insert
-BOSS_HOLE_DEPTH = 6.0
-LID_SCREW = 3.4           # clearance hole for M3
-LID_HEAD_D, LID_HEAD_DEPTH = 6.5, 1.5   # counterbore for the screw head
+# Lid: a flat plate that snaps on with flexing tabs
+LID_T = 2.5
+TAB_W = 10.0              # tab width along the wall
+TAB_T = 1.6               # tab thickness
+TAB_L = 10.0              # how far a tab hangs down into the box. Longer
+                          # flexes more easily; 10 keeps the strain near
+                          # 2 % in ABS or PETG. PLA is fine for a test fit
+                          # but may crack after a few openings
+TAB_CLEAR = 0.3           # between tab and wall
+HOOK = 0.8                # how far the hook reaches into the wall groove
+GROOVE_CLEAR = 0.25       # extra room in the groove around the hook
+# Tab positions: board X along the top and bottom walls, board Y along
+# the left and right walls. Each is placed clear of the gland nuts, the
+# DC2 hole and the vent slots (the macro checks).
+TABS_TOP = [96.5]          # between the J5 and J9 gland nuts
+TABS_BOTTOM = [53.0, 116.0]
+TABS_LEFT = [44.0]
+TABS_RIGHT = [50.0]
 
-# Cable glands: (board coordinate along that edge, hole diameter).
+# Pry notch in the rim, so a screwdriver can lift the lid at a tab
+PRY = True
+PRY_WALL, PRY_ALONG = 'left', 44.0   # right above the left tab
+PRY_W, PRY_D = 10.0, 1.5
+
+# Cable glands: (board X along the top edge, hole diameter, lid label).
 # Hole 12.3 = M12 x 1.5, 16.3 = M16 x 1.5.
 # The probe lead measures 7 mm. Most M12 glands clamp 3 to 6.5 mm, so the
-# probes default to M16. Check the clamping range of what you bought.
-GLANDS_TOP = [             # X along the top edge
-    (19.7, 16.3),          # J2, probe 1 (upper)
-    (43.0, 16.3),          # J3, probe 2 (lower)
-    (63.5, 12.3),          # J4, flow sensor
-    (82.0, 12.3),          # J5, float switch
-    (113.5, 12.3),         # J9, valve cable
+# probes use M16. Check the clamping range of what you bought.
+GLANDS_TOP = [
+    (19.7, 16.3, "PROBE 1"),   # J2, probe 1 (upper)
+    (43.0, 16.3, "PROBE 2"),   # J3, probe 2 (lower)
+    (63.5, 12.3, "FLOW"),      # J4, flow sensor
+    (82.0, 12.3, "FLOAT"),     # J5, float switch
+    (111.0, 12.3, "VALVE+SOL"),  # J9, one cable for ball valve and
+                               # backup solenoid. Left of the terminal
+                               # (113.5) to keep its nut off the corner
 ]
-GLANDS_RIGHT = [           # Y along the right edge
-    (71.0, 12.3),          # SPARE, future backup solenoid to J9 OPEN/COM.
-                           # Blanking plug until used. Clears the DC2 tube
-                           # (Y 16.65), the top right boss (from Y 89) and
-                           # the mounting ears (on the floor plane)
-]
-GLANDS_LEFT = []           # Y along the left wall
-GLAND_Z_ABOVE_PCB = 12.0   # gland centre height above the board's top face
+GLAND_BOTTOM_ABOVE_FLOOR = 4.5   # lowest point of each hole above the
+                                 # inside floor (30 Oct 2026)
+# Gland locknut size across the flats, per hole size. Used to check the
+# nut against the floor, the lid, the corners and the next nut. Nuts can
+# be turned flat to flat. Measure yours.
+GLAND_NUT_AF = {12.3: 16.0, 16.3: 22.0}
+GLAND_NUT_T = 5.0          # depth the gland takes inside the wall, measured
+TERMINAL_EDGE_GAP = 4.0    # terminal body end (Y 76) to the board edge
+TERMINAL_ROOM_MIN = 6.0    # nut to terminal face, for fanning out cores
 
-# DC2 barrel jack. It sits flush with the board's right edge, GAP_R from the
-# wall, so a tube bridges the gap and guides the plug in.
+# DC2 barrel jack, flush with the board's right edge, GAP_R from the
+# inner wall. The PSU plug is right-angled, so a plain round hole lets its
+# collar sink into the wall far enough for the barrel to seat. JACK_BORE
+# must pass the plug's collar where the barrel leaves it: MEASURE IT.
 JACK = True
-JACK_Y = 16.65             # board Y of the barrel axis (DC2 pad 1, EasyEDA 28 Sep)
-JACK_Z_ABOVE_PCB = 6.5     # DC-005 hole centre above the board. MEASURE IT
-JACK_BORE = 11.5           # must pass the plug's body, not just the barrel
-JACK_TUBE_OD = 15.5
-JACK_TUBE_GAP = 0.5        # tube end to board edge
+JACK_Y = 16.65             # board Y of the barrel axis (DC2 pad 1)
+JACK_BORE = 11.5           # plug collar diameter plus about 0.5
 
-# Mounting ears, on the left and right walls near both ends
-EARS = True
-EAR_W, EAR_L, EAR_T = 14.0, 12.0, 4.0
-EAR_HOLE = 4.5
+# Ventilation. About 2 W to shed. Intake low on the bottom wall, exhaust
+# high on the left and right walls. Slots are tilted so the outside
+# opening sits lower than the inside one: no line of sight through, and
+# the slot roof prints without support.
+VENTS = True
+VENT_SLOT_H = 2.0
+VENT_SLOT_L = 14.0
+VENT_TILT = 55.0
+VENTS_BOTTOM_X = [20.0, 36.0, 70.0, 86.0, 102.0]   # board X
+VENTS_BOTTOM_ROWS = [4.0, 10.0]                     # above the board top
+VENTS_LEFT_Y = [16.0, 30.0, 58.0, 72.0]             # board Y
+VENTS_RIGHT_Y = [34.0, 64.0, 79.0]                  # board Y
+VENTS_SIDE_ROWS_FROM_RIM = [9.0, 15.0]              # below the base rim
 
-# Reference objects (board, DC2, terminals) for a visual fit check
+# Mounting: the box is taped to the cupboard (30 Oct 2026), so no holes.
+# For screws instead: countersunk holes in the floor, board coordinates
+# clear of the standoffs, e.g. [(25.0, 58.0), (110.0, 8.0)].
+MOUNT_HOLES = []
+MOUNT_HOLE = 4.5           # for a 4 mm wood screw
+MOUNT_HEAD = 8.5           # head diameter, 90 degree countersink
+
+# Labels, engraved into the lid's top face: one above each gland along
+# the cable edge, and 24V beside DC2. They read correctly with the cable
+# edge at the top. Needs a TrueType font; the first one found is used.
+LABELS = True
+LABEL_H = 4.0
+LABEL_DEPTH = 0.6
+LABEL_EDGE = 3.5           # cable edge of the lid to the top of the text
+LABEL_JACK = "24V"
+TITLE = "Berkey Water Filler"   # centred on the lid
+TITLE_H = 7.0
+TITLE_Y = None             # lid Y of the title centre; None = middle
+FONT_FILES = [
+    "C:/Windows/Fonts/arialbd.ttf",
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    "/Library/Fonts/Arial Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf",
+]
+
+# Reference objects for a visual fit check (positions from NETLIST.md)
 SHOW_REFERENCE = True
 
 # ------------------------------------------------------------- DERIVED
@@ -112,10 +190,11 @@ ID = GAP_B + PCB_D + GAP_T                 # inner depth
 OW, OD = IW + 2 * WALL, ID + 2 * WALL
 PCB_Z = FLOOR + STANDOFF_H                 # underside of the board
 PCB_TOP = PCB_Z + PCB_T
-BASE_H = PCB_TOP + CLEAR_ABOVE_PCB         # base, outside bottom to rim
-GLAND_Z = PCB_TOP + GLAND_Z_ABOVE_PCB
-JACK_Z = PCB_TOP + JACK_Z_ABOVE_PCB
+BASE_H = PCB_TOP + ESP32_H + CLEAR_ABOVE_TALLEST   # outside bottom to rim
+JACK_Z = PCB_TOP + JACK_Z_MEASURED
 INNER_R = max(CORNER_R - WALL, 0.0)
+if TITLE_Y is None:
+    TITLE_Y = OD / 2
 
 
 def bx(x):
@@ -126,6 +205,14 @@ def bx(x):
 def by(y):
     """Board Y to world Y."""
     return WALL + GAP_B + y
+
+
+def gland_z(dia):
+    return FLOOR + GLAND_BOTTOM_ABOVE_FLOOR + dia / 2
+
+
+def warn(msg):
+    App.Console.PrintWarning("Berkey enclosure: " + msg + "\n")
 
 
 # ------------------------------------------------------------- HELPERS
@@ -170,9 +257,208 @@ def cut_all(base, parts):
     return base
 
 
-def boss_centres():
-    o = WALL + BOSS_R
-    return [(o, o), (OW - o, o), (o, OD - o), (OW - o, OD - o)]
+def along_world(wall, along):
+    """Board coordinate along a wall to the world coordinate."""
+    return bx(along) if wall in ('top', 'bottom') else by(along)
+
+
+def wall_prism(wall, along, length, pts):
+    """A prism against a wall's inner face.
+
+    pts: (n, z) pairs, n = distance outward from the inner face (positive
+    into the wall, negative into the box), z = world height. The profile
+    is extruded `length` along the wall, centred on world coordinate
+    `along`.
+    """
+    u0 = along - length / 2
+    if wall == 'bottom':
+        p3 = [V(u0, WALL - n, z) for n, z in pts]
+        d = V(length, 0, 0)
+    elif wall == 'top':
+        p3 = [V(u0, OD - WALL + n, z) for n, z in pts]
+        d = V(length, 0, 0)
+    elif wall == 'left':
+        p3 = [V(WALL - n, u0, z) for n, z in pts]
+        d = V(0, length, 0)
+    elif wall == 'right':
+        p3 = [V(OW - WALL + n, u0, z) for n, z in pts]
+        d = V(0, length, 0)
+    else:
+        raise ValueError(wall)
+    face = Part.Face(Part.makePolygon(p3 + [p3[0]]))
+    return face.extrude(d)
+
+
+def all_tabs():
+    for wall, lst in (('top', TABS_TOP), ('bottom', TABS_BOTTOM),
+                      ('left', TABS_LEFT), ('right', TABS_RIGHT)):
+        for a in lst:
+            yield wall, along_world(wall, a)
+
+
+# ------------------------------------------------------------- SNAP LID
+
+def _hook_base_z():
+    return BASE_H - TAB_L + 0.5
+
+
+def tab_solids():
+    """Tab plus hook, hanging from the lid underside (BASE_H)."""
+    lc, t, hk = TAB_CLEAR, TAB_T, HOOK
+    zb = _hook_base_z()
+    zm = zb + hk + lc
+    zt = zb + 2 * (hk + lc)
+    out = []
+    for wall, a in all_tabs():
+        body = wall_prism(wall, a, TAB_W, [
+            (-(lc + t), BASE_H - TAB_L), (-lc, BASE_H - TAB_L),
+            (-lc, BASE_H + 0.1), (-(lc + t), BASE_H + 0.1)])
+        hook = wall_prism(wall, a, TAB_W, [
+            (-(lc + 0.5), zb), (-lc, zb), (hk, zm),
+            (-lc, zt), (-(lc + 0.5), zt)])
+        out.append(body.fuse(hook))
+    return out
+
+
+def groove_cuts():
+    """Grooves in the walls' inner faces that the hooks click into."""
+    lc, hk, g = TAB_CLEAR, HOOK, GROOVE_CLEAR
+    zb = _hook_base_z()
+    lo = zb + lc - 0.5 - g        # hook faces cross the wall face at
+    hi = zb + lc + 2 * hk + 0.5 + g   # zb+lc and zb+lc+2*hook
+    mid = zb + lc + hk
+    return [wall_prism(wall, a, TAB_W + 1.0,
+                       [(-0.5, lo), (hk + g, mid), (-0.5, hi)])
+            for wall, a in all_tabs()]
+
+
+def groove_zrange():
+    zb = _hook_base_z()
+    return (zb + TAB_CLEAR - 0.5 - GROOVE_CLEAR,
+            zb + TAB_CLEAR + 2 * HOOK + 0.5 + GROOVE_CLEAR)
+
+
+# ------------------------------------------------------------- VENTS
+
+def _vent_rise():
+    import math
+    t = math.radians(VENT_TILT)
+    return (WALL / 2) * math.tan(t) + (VENT_SLOT_H / 2) / math.cos(t)
+
+
+def vent_slot(wall, along, zc):
+    """One tilted slot through a wall ('bottom', 'left' or 'right')."""
+    L, h = VENT_SLOT_L, VENT_SLOT_H
+    d = WALL * 3 + 4
+    if wall == 'bottom':
+        c = V(along, WALL / 2, zc)
+        s = box(along - L / 2, WALL / 2 - d / 2, zc - h / 2, L, d, h)
+        s.rotate(c, V(1, 0, 0), VENT_TILT)
+        clip = box(along - L, -1, 0, 2 * L, WALL + 1.01, BASE_H)
+    elif wall == 'left':
+        c = V(WALL / 2, along, zc)
+        s = box(WALL / 2 - d / 2, along - L / 2, zc - h / 2, d, L, h)
+        s.rotate(c, V(0, 1, 0), -VENT_TILT)
+        clip = box(-1, along - L, 0, WALL + 1.01, 2 * L, BASE_H)
+    elif wall == 'right':
+        c = V(OW - WALL / 2, along, zc)
+        s = box(OW - WALL / 2 - d / 2, along - L / 2, zc - h / 2, d, L, h)
+        s.rotate(c, V(0, 1, 0), VENT_TILT)
+        clip = box(OW - WALL - 0.01, along - L, 0, WALL + 1.01, 2 * L, BASE_H)
+    else:
+        raise ValueError(wall)
+    return s.common(clip)
+
+
+def vent_list():
+    """(wall, world along, world z centre) of every slot."""
+    if not VENTS:
+        return []
+    out = []
+    for x in VENTS_BOTTOM_X:
+        for r in VENTS_BOTTOM_ROWS:
+            out.append(('bottom', bx(x), PCB_TOP + r))
+    for r in VENTS_SIDE_ROWS_FROM_RIM:
+        for y in VENTS_LEFT_Y:
+            out.append(('left', by(y), BASE_H - r))
+        for y in VENTS_RIGHT_Y:
+            out.append(('right', by(y), BASE_H - r))
+    return out
+
+
+def vent_cuts():
+    import math
+    t = math.radians(VENT_TILT)
+    if VENTS and VENT_SLOT_H / math.cos(t) > WALL * math.tan(t):
+        warn("line of sight through the vent slots. Raise VENT_TILT "
+             "or lower VENT_SLOT_H.")
+    return [vent_slot(w, a, z) for w, a, z in vent_list()]
+
+
+# ------------------------------------------------------------- CHECKS
+
+def run_checks():
+    import math
+    r = INNER_R
+    # Board corners against the inner corner rounding
+    for gx, gy, name in ((GAP_L, GAP_B, "bottom left"),
+                         (GAP_R, GAP_B, "bottom right"),
+                         (GAP_L, GAP_T, "top left"),
+                         (GAP_R, GAP_T, "top right")):
+        if gx < r and gy < r and math.hypot(r - gx, r - gy) > r:
+            warn("board's %s corner hits the inside corner rounding. "
+                 "Lower CORNER_R or raise the gaps." % name)
+
+    # Tallest parts against the lid
+    if PCB_TOP + ESP32_H > BASE_H - 0.5:
+        warn("ESP32 touches the lid.")
+
+    # Room between the gland nuts and the terminal faces
+    room = GAP_T + TERMINAL_EDGE_GAP - GLAND_NUT_T
+    if room < TERMINAL_ROOM_MIN:
+        warn("only %.1f mm between gland nuts and terminals." % room)
+    if GLAND_NUT_T > GAP_T:
+        warn("gland nuts reach past the board edge.")
+
+    # Gland nuts: floor, lid, corners, each other, top tabs
+    nuts = []
+    for x, dia, _t in GLANDS_TOP:
+        zc = gland_z(dia)
+        half = GLAND_NUT_AF.get(dia, dia + 4) / 2
+        nuts.append((bx(x), half, x))
+        if zc - half < FLOOR:
+            warn("gland at board X %.1f: nut reaches below the floor." % x)
+        if zc + half > BASE_H - 0.3:
+            warn("gland at board X %.1f: nut hits the lid." % x)
+        if bx(x) - half < WALL + r or bx(x) + half > OW - WALL - r:
+            warn("gland at board X %.1f: nut reaches the corner." % x)
+    nuts.sort()
+    for (p1, h1, x1), (p2, h2, x2) in zip(nuts, nuts[1:]):
+        if p2 - p1 < h1 + h2:
+            warn("gland nuts at board X %.1f and %.1f overlap by %.1f mm."
+                 % (x1, x2, h1 + h2 - (p2 - p1)))
+    for a in TABS_TOP:
+        wa = bx(a)
+        for p, h, x in nuts:
+            if abs(p - wa) < h + TAB_W / 2 + 0.5:
+                warn("top tab at board X %.1f clashes with the gland nut "
+                     "at board X %.1f." % (a, x))
+
+    # Grooves against vent slots and the DC2 hole
+    rise = _vent_rise()
+    g_lo, g_hi = groove_zrange()
+    for wall, a in all_tabs():
+        for vw, va, vz in vent_list():
+            if vw == wall and abs(va - a) < (TAB_W + 1 + VENT_SLOT_L) / 2 + 1 \
+                    and vz - rise < g_hi and vz + rise > g_lo:
+                warn("tab groove on the %s wall clashes with a vent slot."
+                     % wall)
+        if JACK and wall == 'right' \
+                and abs(a - by(JACK_Y)) < (TAB_W + 1 + JACK_BORE) / 2 + 1:
+            warn("right tab clashes with the DC2 hole.")
+    for vw, va, vz in vent_list():
+        if vz + rise > BASE_H - 0.8:
+            warn("a vent row on the %s wall reaches the rim." % vw)
 
 
 # ------------------------------------------------------------- BASE
@@ -184,16 +470,6 @@ def build_base():
 
     adds, cuts = [], []
 
-    # Lid screw bosses, merged into the corner walls
-    boss_h = BASE_H - FLOOR
-    for cx, cy in boss_centres():
-        adds.append(cyl_z(cx, cy, FLOOR, BOSS_R, boss_h))
-        fx = WALL if cx < OW / 2 else cx
-        fy = WALL if cy < OD / 2 else cy
-        adds.append(box(fx, fy, FLOOR, BOSS_R, BOSS_R, boss_h))
-        cuts.append(cyl_z(cx, cy, BASE_H - BOSS_HOLE_DEPTH,
-                          BOSS_HOLE / 2, BOSS_HOLE_DEPTH + 1))
-
     # Board standoffs; holes stop at the floor so the floor stays closed
     for hx, hy in PCB_HOLES:
         adds.append(cyl_z(bx(hx), by(hy), FLOOR - 0.1, STANDOFF_OD / 2,
@@ -201,90 +477,172 @@ def build_base():
         cuts.append(cyl_z(bx(hx), by(hy), FLOOR, STANDOFF_HOLE / 2,
                           STANDOFF_H + 1))
 
-    # Gland holes, top wall (Y+), right wall (X+) and left wall (X-)
-    for gx, dia in GLANDS_TOP:
-        cuts.append(cyl_y(bx(gx), OD - WALL - 1, GLAND_Z, dia / 2, WALL + 2))
-    for gy, dia in GLANDS_RIGHT:
-        cuts.append(cyl_x(OW - WALL - 1, by(gy), GLAND_Z, dia / 2, WALL + 2))
-    for gy, dia in GLANDS_LEFT:
-        cuts.append(cyl_x(-1, by(gy), GLAND_Z, dia / 2, WALL + 2))
+    # Gland holes, top wall
+    for gx, dia, _t in GLANDS_TOP:
+        cuts.append(cyl_y(bx(gx), OD - WALL - 1, gland_z(dia), dia / 2,
+                          WALL + 2))
 
-    # Standoffs for any off-board modules (none since rev G)
-    for _n, (sx, sy), _sz, holes, sh, shole, _h in SUBBOARDS:
-        for hx, hy in holes:
-            cx, cy = bx(sx + hx), by(sy + hy)
-            adds.append(cyl_z(cx, cy, FLOOR - 0.1, SUB_STANDOFF_OD / 2, sh + 0.1))
-            cuts.append(cyl_z(cx, cy, FLOOR, shole / 2, sh + 1))
-
-    # DC2 plug tube and bore
+    # DC2 plug hole, right wall
     if JACK:
-        tube_x0 = bx(PCB_W) + JACK_TUBE_GAP
-        tube_len = (OW - WALL) - tube_x0 + 0.5
-        adds.append(cyl_x(tube_x0, by(JACK_Y), JACK_Z,
-                          JACK_TUBE_OD / 2, tube_len))
-        cuts.append(cyl_x(tube_x0 - 1, by(JACK_Y), JACK_Z,
-                          JACK_BORE / 2, OW - tube_x0 + 2))
+        cuts.append(cyl_x(OW - WALL - 1, by(JACK_Y), JACK_Z,
+                          JACK_BORE / 2, WALL + 2))
 
-    # Mounting ears, flat on the floor plane
-    if EARS:
-        for ey in (WALL + EAR_W / 2 + 4, OD - WALL - EAR_W / 2 - 4):
-            for side in (-1, 1):
-                x0 = -EAR_L if side < 0 else OW - 1
-                adds.append(box(x0, ey - EAR_W / 2, 0, EAR_L + 1, EAR_W, EAR_T))
-                tip = -EAR_L if side < 0 else OW + EAR_L
-                adds.append(cyl_z(tip, ey, 0, EAR_W / 2, EAR_T))
-                cuts.append(cyl_z(tip, ey, -1, EAR_HOLE / 2, EAR_T + 2))
+    cuts.extend(vent_cuts())
+    cuts.extend(groove_cuts())
+
+    # Pry notch: outer half of the wall, at the rim
+    if PRY:
+        a = along_world(PRY_WALL, PRY_ALONG)
+        t = WALL * 0.6 + 1
+        z = BASE_H - PRY_D
+        if PRY_WALL == 'left':
+            cuts.append(box(-1, a - PRY_W / 2, z, t, PRY_W, PRY_D + 1))
+        elif PRY_WALL == 'right':
+            cuts.append(box(OW - t + 1, a - PRY_W / 2, z, t, PRY_W, PRY_D + 1))
+        elif PRY_WALL == 'bottom':
+            cuts.append(box(a - PRY_W / 2, -1, z, PRY_W, t, PRY_D + 1))
+        else:
+            cuts.append(box(a - PRY_W / 2, OD - t + 1, z, PRY_W, t, PRY_D + 1))
+
+    # Countersunk mounting holes in the floor, head on the inside
+    for mx, my in MOUNT_HOLES:
+        cx, cy = bx(mx), by(my)
+        cuts.append(cyl_z(cx, cy, -1, MOUNT_HOLE / 2, FLOOR + 2))
+        cs = (MOUNT_HEAD - MOUNT_HOLE) / 2
+        cuts.append(Part.makeCone(MOUNT_HOLE / 2, MOUNT_HEAD / 2 + 0.2, cs + 0.2,
+                                  V(cx, cy, FLOOR - cs), V(0, 0, 1)))
 
     shell = fuse_all(shell, adds)
     shell = cut_all(shell, cuts)
     return shell.removeSplitter()
 
 
+# ------------------------------------------------------------- LABELS
+
+def _font_file():
+    """First usable TrueType font: FONT_FILES, then the font FreeCAD ships
+    with TechDraw, then any bold sans font found on the system."""
+    import os
+    import glob
+    cands = list(FONT_FILES)
+    try:
+        res = App.getResourceDir()
+        cands += glob.glob(os.path.join(res, "Mod", "TechDraw", "Resources",
+                                        "fonts", "*.ttf"))
+    except Exception:
+        pass
+    for pat in ("C:/Windows/Fonts/*bd.ttf", "/System/Library/Fonts/*.ttf",
+                "/Library/Fonts/*.ttf", "/usr/share/fonts/**/*Bold*.ttf"):
+        cands += sorted(glob.glob(pat, recursive=True))
+    for f in cands:
+        if os.path.isfile(f):
+            return f
+    return None
+
+
+def _text_faces(text, font, size):
+    """Flat text faces in the XY plane. Draft ShapeString first; if that is
+    unavailable or comes back empty, Part.makeWireString."""
+    import os
+    try:
+        import Draft
+        doc = App.ActiveDocument
+        ss = Draft.make_shapestring(String=text, FontFile=font, Size=size)
+        doc.recompute()
+        faces = ss.Shape.copy()
+        doc.removeObject(ss.Name)
+        if faces.Faces:
+            return faces
+    except Exception as e:
+        warn("ShapeString failed for '%s' (%s), trying Part." % (text, e))
+    chars = Part.makeWireString(text, os.path.dirname(font) + os.sep,
+                                os.path.basename(font), size, 0)
+    faces = []
+    for wires in chars:
+        if wires:
+            faces.append(Part.Face(wires, "Part::FaceMakerBullseye"))
+    return Part.makeCompound(faces)
+
+
+def _text_solid(text, font, size=None):
+    """Text centred on X, baseline at Y 0, extruded +Z by depth + 0.5."""
+    faces = _text_faces(text, font, size or LABEL_H)
+    bb = faces.BoundBox
+    faces.translate(V(-(bb.XMin + bb.XMax) / 2, 0, 0))
+    return faces.extrude(V(0, 0, LABEL_DEPTH + 0.5)), bb.XLength
+
+
+def lid_label_cuts():
+    if not LABELS:
+        return []
+    font = _font_file()
+    if font is None:
+        warn("no font found, lid built WITHOUT labels. Put the path of any "
+             ".ttf file in FONT_FILES.")
+        return []
+    App.Console.PrintMessage("Berkey enclosure: labels use %s\n" % font)
+    z0 = BASE_H + LID_T - LABEL_DEPTH
+    y_top = OD - LABEL_EDGE - LABEL_H        # baseline of the gland row
+    cuts, spans = [], []
+    try:
+        for gx, _d, text in GLANDS_TOP:
+            s, w = _text_solid(text, font)
+            s.translate(V(bx(gx), y_top, z0))
+            cuts.append(s)
+            spans.append((bx(gx) - w / 2, bx(gx) + w / 2, text))
+        if JACK and LABEL_JACK:
+            s, w = _text_solid(LABEL_JACK, font)
+            s.translate(V(OW - LABEL_EDGE - w / 2,
+                          by(JACK_Y) - LABEL_H / 2, z0))
+            cuts.append(s)
+        if TITLE:
+            s, w = _text_solid(TITLE, font, TITLE_H)
+            s.translate(V(OW / 2, TITLE_Y - TITLE_H / 2, z0))
+            cuts.append(s)
+            if w > OW - 2 * CORNER_R - 4:
+                warn("title is wider than the lid; lower TITLE_H.")
+    except Exception as e:
+        warn("labels failed (%s); lid built without them." % e)
+        return []
+    spans.sort()
+    for a, b in zip(spans, spans[1:]):
+        if b[0] - a[1] < 2.0:
+            warn("lid labels '%s' and '%s' are %.1f mm apart."
+                 % (a[2], b[2], b[0] - a[1]))
+    if spans and (spans[0][0] < CORNER_R or spans[-1][1] > OW - CORNER_R):
+        warn("a lid label runs into a rounded corner.")
+    App.Console.PrintMessage("Berkey enclosure: %d labels engraved\n"
+                             % len(cuts))
+    return cuts
+
+
 # ------------------------------------------------------------- LID
 
 def build_lid():
     lid = rbox(0, 0, BASE_H, OW, OD, LID_T, CORNER_R)
-
-    c = LIP_CLEAR
-    lr = max(INNER_R - c, 0.5)
-    lip = rbox(WALL + c, WALL + c, BASE_H - LIP_H,
-               IW - 2 * c, ID - 2 * c, LIP_H + 0.1, lr)
-    lip = lip.cut(rbox(WALL + c + LIP_T, WALL + c + LIP_T, BASE_H - LIP_H - 1,
-                       IW - 2 * (c + LIP_T), ID - 2 * (c + LIP_T), LIP_H + 2,
-                       max(lr - LIP_T, 0.3)))
-    # Clear the lip around the corner bosses
-    s = 2 * BOSS_R + 1.5
-    for cx, cy in boss_centres():
-        lip = lip.cut(box(cx - s / 2, cy - s / 2, BASE_H - LIP_H - 1, s, s, LIP_H + 1.5))
-    lid = lid.fuse(lip)
-
-    for cx, cy in boss_centres():
-        lid = lid.cut(cyl_z(cx, cy, BASE_H - 1, LID_SCREW / 2, LID_T + 2))
-        lid = lid.cut(cyl_z(cx, cy, BASE_H + LID_T - LID_HEAD_DEPTH,
-                            LID_HEAD_D / 2, LID_HEAD_DEPTH + 1))
+    lid = fuse_all(lid, tab_solids())
+    lid = cut_all(lid, lid_label_cuts())
     return lid.removeSplitter()
 
 
 # ------------------------------------------------------------- REFERENCE
 
 def build_reference():
-    """Rough stand-ins, not to scale beyond footprints. For eyeballing only."""
+    """Stand-ins at the NETLIST.md placement. For eyeballing only."""
     parts = {}
     pcb = box(bx(0), by(0), PCB_Z, PCB_W, PCB_D, PCB_T)
     for hx, hy in PCB_HOLES:
-        pcb = pcb.cut(cyl_z(bx(hx), by(hy), PCB_Z - 1, 1.6, PCB_T + 2))
+        pcb = pcb.cut(cyl_z(bx(hx), by(hy), PCB_Z - 1, PCB_HOLE_D / 2, PCB_T + 2))
     parts["Ref_PCB"] = pcb
-    parts["Ref_DC2"] = box(bx(PCB_W - 14), by(JACK_Y - 4.5), PCB_TOP, 14, 9, 11)
-    parts["Ref_Terminals_top"] = box(bx(10), by(66), PCB_TOP, 61, 10, 10)
-    parts["Ref_J5"] = box(bx(76), by(66), PCB_TOP, 10, 10, 10)
-    parts["Ref_J9"] = box(bx(106), by(66), PCB_TOP, 15, 10, 10)
-    parts["Ref_K1"] = box(bx(104), by(30), PCB_TOP, 19, 15.5, 15.5)
-    parts["Ref_K2"] = box(bx(104), by(48), PCB_TOP, 19, 15.5, 15.5)
-    parts["Ref_ESP32"] = box(bx(10 - 1.5), by(8 - 8), PCB_TOP, 28.4, 52, 14)
-    parts["Ref_LM2596"] = box(bx(41), by(12), PCB_TOP, 43, 21,
-                              CLEAR_ABOVE_PCB - 5)
-    for name, (sx, sy), (sw, sd), _holes, sh, _hole, h in SUBBOARDS:
-        parts["Ref_" + name] = box(bx(sx), by(sy), FLOOR + sh, sw, sd, h)
+    parts["Ref_DC2"] = box(bx(115.5), by(JACK_Y - 4.5), PCB_TOP, 14.5, 9, 11)
+    for name, x0, x1 in (("Ref_J2", 9.7, 29.7), ("Ref_J3", 33.0, 53.0),
+                         ("Ref_J4", 56.0, 71.0), ("Ref_J5", 77.0, 87.0),
+                         ("Ref_J9", 106.0, 121.0)):
+        parts[name] = box(bx(x0), by(66), PCB_TOP, x1 - x0, 10, 10)
+    parts["Ref_K1"] = box(bx(104), by(30.25), PCB_TOP, 19, 15.5, RELAY_H)
+    parts["Ref_K2"] = box(bx(104), by(48.25), PCB_TOP, 19, 15.5, RELAY_H)
+    parts["Ref_ESP32"] = box(bx(8.5), by(0), PCB_TOP, 28.4, 52, ESP32_H)
+    parts["Ref_LM2596"] = box(bx(41), by(12), PCB_TOP, 43, 21, LM2596_H)
     return parts
 
 
@@ -292,6 +650,7 @@ def build_reference():
 
 def main():
     doc = App.newDocument("BerkeyEnclosure")
+    run_checks()
     base = build_base()
     lid = build_lid()
 
@@ -321,8 +680,8 @@ def main():
         Gui.SendMsgToActiveView("ViewFit")
 
     App.Console.PrintMessage(
-        "Berkey enclosure: outside %.1f x %.1f x %.1f mm (base), lid %.1f mm\n"
-        % (OW, OD, BASE_H, LID_T))
+        "Berkey enclosure: outside %.1f x %.1f x %.1f mm with the lid on\n"
+        % (OW, OD, BASE_H + LID_T))
     return base, lid, refs
 
 

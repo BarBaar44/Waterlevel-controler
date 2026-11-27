@@ -2,12 +2,17 @@
 
 Revision G, 28 Sep 2026. Supersedes revisions A through F.
 Flow sensor configuration settled by bench test, 2 Oct 2026 (section 5).
+**Board 1 assembled and power tested 25 to 26 Oct 2026**; record in
+`claude/ASSEMBLY.md`. No copper change.
 
 Board: **130 × 80 mm** (was 100 × 80), 2 layer, ground pour on the bottom.
 
-**Status 2 Oct 2026, evening: revision G is ORDERED** at JLCPCB, with
-the LCSC parts in the same cart. JLC reopens 5 Oct; expect the boards
-in about 14 days at the earliest. Everything in section 7 is closed.
+**Status 26 Oct 2026: board 1 assembled, powered, not flashed.** 24 V
+after F1, F2 and F3, **5.01 V** and **3.28 V** at TP1, nothing warm.
+Two parts differ from the design as ordered: **F3 is C142747 (1.1 A)**
+instead of C462518, and **U3 is soldered directly** instead of sitting in
+a socket. Both are recorded below.
+
 Revision G moves **the whole valve circuit onto the board**:
 both relays with their MOSFET drivers, the flyback diodes, the valve
 terminal and the main fuse. The bought relay module, its cable, the
@@ -63,6 +68,10 @@ into RX2.
 **Symbol pin number = footprint pad.** EasyEDA pairs pins and pads by
 number only. Names go in the name field.
 
+**As built (25 Oct):** the module is soldered directly to the four pads
+on header pins, with M3 standoffs in its two mounting holes. No socket.
+Output preset to 5.0 V before soldering; 5.01 V measured.
+
 ### K1, K2, Songle SRD-05VDC-SL-C (G)
 
 Pin numbers from the LCSC C35449 symbol and footprint (checked 28 Sep,
@@ -84,8 +93,8 @@ relay module (same SRD-05VDC-SL-C), unpowered, continuity mode: NC
 identified from the module's NC terminal, COM to NC beeps, COM to NO
 silent. Seen from the underside with the three pin end on the left, NC
 sits bottom right, which is top right in top view: matches the
-footprint. A paper print overlaid on the module's solder joints lined
-up with all five pads.
+footprint. **Confirmed again on board 1, 26 Oct:** F3.2 beeps to J9
+CLOSE, silent to J9 OPEN and GND.
 
 Coil: 5 V, about 70 Ω, about 72 mA. Contacts: 10 A 30 V DC.
 
@@ -99,6 +108,7 @@ Coil: 5 V, about 70 Ω, about 72 mA. Contacts: 10 A 30 V DC.
 
 Checked 28 Sep against the LCSC C20917 symbol and footprint: 1 G, 2 S,
 3 D. Pads 1 and 2 on one side (pin 1 dot), pad 3 alone on the other.
+Board 1: source beeps to GND, gate ≈10 kΩ to GND, body diode 0.445 V.
 
 ### ESP32 DevKit, as drawn in the EasyEDA symbols
 
@@ -139,19 +149,19 @@ module's 3V3 pin on `+5V`. Fixed by swapping U1 and U4.
 |---|---|---|---|---|
 | U1, U4 | 1×15 female header, 2.54 mm | C7499333 | HDR-TH_15P-P2.54-V-F | ESP32 sockets |
 | U2 | THVD1406DR | C5215918 | SOIC-8 | RS-485 transceiver |
-| U3 | LM2596 buck module, 24 V to 5 V, in a 4-pin socket | — | LM2596 | Includes the module's two mounting holes, for M3 standoffs |
+| U3 | LM2596 buck module, 24 V to 5 V | — | LM2596 | **Soldered directly (25 Oct), no socket.** M3 standoffs in the module's two mounting holes |
 | DC2 | DC-005-20A barrel jack | C130239 | DC-IN-TH_DC005 | 24 V in, flush with the **new** right edge |
-| **F2 (G)** | PTC, Littelfuse 1812L110/33MR | C142747 | the part's own 1812 | **Main fuse, right behind DC2.** 1.1 A hold, 1.95 A trip, 33 V, 20 A max, 60 mΩ. Moved onto the board because the PSU is a brick with a fixed cable |
+| **F2 (G)** | PTC, Littelfuse 1812L110/33MR | C142747 | the part's own 1812 | **Main fuse, right behind DC2.** 1.1 A hold at 23 °C, 1.95 A trip, 33 V, 20 A max, 60 mΩ. **Carries ≈0.9 A during a fill** with the solenoid; verify by measurement |
 | F1 | PTC, LUTE 1206L010/60NRL | C18198325 | F1206 | Probe supply. 100 mA hold, 60 V |
-| **F3 (G)** | PTC, PTTC SMD1812P050TF/60 | C462518 | the part's own 1812 | Relay contacts and valve. 500 mA hold, 1 A trip, 60 V, 150 mΩ |
+| **F3 (G)** | PTC, Littelfuse 1812L110/33MR | **C142747** | the part's own 1812 | Relay contacts, valve and solenoid. 1.1 A hold. **Designed as C462518 (500 mA), changed at assembly 25 Oct**: solenoid coil 34 Ω ≈ 0.7 A. Same 1812 footprint |
 | **K1, K2 (G)** | Relay, Songle SRD-05VDC-SL-C | C35449 | the part's own | Valve drive. Same relay type as the module it replaces |
 | **Q1, Q2 (G)** | N-MOSFET, AO3400A | C20917 | SOT-23 | Low-side coil drivers. Fully on from a 3.3 V gate |
-| **D1, D2 (G)** | 1N4007 | owned (earlier AliExpress order) | DO-41, 8.7 mm pitch, pin 1 = cathode | **Valve** flyback. D1 across OPEN and COM, D2 across CLOSE and COM |
+| **D1, D2 (G)** | 1N4007 | owned (earlier AliExpress order) | DO-41, 8.7 mm pitch, pin 1 = cathode | **Valve** flyback. D1 across OPEN and COM, D2 across CLOSE and COM. D1 also clamps the solenoid |
 | **D3, D4 (G)** | 1N4007 | owned | DO-41, 8.7 mm pitch, pin 1 = cathode | **Relay coil** flyback, across each coil, cathode to `FLOAT_OUT` |
 | J2, J3 | WJ500V-5.08-04P | C42377749 | CONN-TH_WJ500V-5.08-4P | Probes 1 and 2 |
 | J4 | WJ500V-5.08-03P | C72334 | CONN-TH_3P-P5.00 | Flow sensor |
 | J5 | WJ500V-5.08-02P | C8465 | CONN-TH_2P-P5.00 | Float switch. **Moves to the top edge (G)** |
-| **J9 (G)** | WJ500V-5.08-03P | C72334 | CONN-TH_3P-P5.00 | **Valve out**: OPEN, CLOSE, COM |
+| **J9 (G)** | WJ500V-5.08-03P | C72334 | CONN-TH_3P-P5.00 | **Valve out**: OPEN, CLOSE, COM. Solenoid on OPEN and COM too |
 | SB2 | 1×3 male header, 2.54 mm, PZ254V-11-03P | C2937625 | HDR-TH_3P-P2.54-V-M | Flow sensor supply select, with jumper cap. **Cap on 1 to 2 (5 V), set 2 Oct** |
 | TP1 | 1×6 male header, 2.54 mm, PZ254V-11-06P | C492405 | HDR-TH_6P-P2.54-V-M | Test header |
 | R1, R2 | 680 Ω | C2907340 | R0805 | RS-485 bias |
@@ -230,16 +240,20 @@ D1/D2 next to J9, and 24 V tracks at least 2 mm from logic.
 **Enclosure link:** the enclosure macro puts the glands at X 18, 43, 62,
 82 and 113.5 and the jack at Y 19. After placement, send the real
 centre X of J2, J3, J4, J5, J9 and the centre Y of DC2, and the macro
-follows the board.
+follows the board. **The buck height in the macro assumed a socket;
+re-measure the soldered module before printing.**
 
 **All field wiring now leaves on the top edge** (J2, J3, J4, J5, J9),
-plus DC2 on the right. Logic on the left, 24 V switching on the right.
+plus DC2 on the right and the solenoid cable through the right wall.
+Logic on the left, 24 V switching on the right.
 
 **Routing notes (G):**
 
 - **24 V side.** `RELAY_24V`, `VALVE_OPEN_FEED`, `VALVE_OPEN`, `VALVE_CLOSE`
-  at 0.5 mm (0.25 A), kept in the right-hand third. At least 2 mm from
-  any logic track. Nothing 24 V passes under the ESP32.
+  at 0.5 mm, kept in the right-hand third. At least 2 mm from
+  any logic track. Nothing 24 V passes under the ESP32. With the
+  solenoid these carry ≈0.7 A while filling; 0.5 mm of 1 oz copper takes
+  that with a small rise, and the runs are short.
 - **`FLOAT_OUT`** from J5 to both coils, 0.5 mm (144 mA with both coils
   on).
 - **Coil diodes D3, D4** right at the relay coil pins.
@@ -370,11 +384,11 @@ Stops by itself at both ends (internal limit switches), so it never
 stalls against an end stop. **Current measured 28 Sep:** at most
 0.03 A while moving (10 A range, 0.01 A resolution), **0.00 A once
 stopped**, both directions. So keeping 24 V on the close wire at rest
-is safe, and F3 (500 mA hold) has a wide margin. The reading may rise
-somewhat under water pressure; still far below F3. **Travel on the
-bench: 10 to 11 s open and close** (label says 15 s). Re-measure current
-and travel once installed, under pressure. The board and firmware use function names
-(`VALVE_OPEN`, `VALVE_CLOSE`, COM) rather than the label codes.
+is safe. The reading may rise somewhat under water pressure. **Travel on
+the bench: 10 to 11 s open and close** (label says 15 s). Re-measure
+current and travel once installed, under pressure. The board and
+firmware use function names (`VALVE_OPEN`, `VALVE_CLOSE`, COM) rather
+than the label codes.
 
 ### Field wiring per terminal
 
@@ -383,7 +397,10 @@ and travel once installed, under pressure. The board and firmware use function n
 | J2, J3 (probes) | red, 24 V | green, GND | blue, A | yellow, B |
 | J4 (flow, YF-B1-S) | red, supply | black, GND | yellow, signal | |
 | J5 (float) | wire 1, +5 V | wire 2, `FLOAT_OUT` | | |
-| **J9 (valve, G)** | OPEN: **BL, blue** | CLOSE: **BR, brown** | COM: **SR, yellow** | |
+| **J9 (valve, G)** | OPEN: **BL, blue** + solenoid **+** | CLOSE: **BR, brown** | COM: **SR, yellow** + solenoid **−** | |
+
+Solenoid: twin ferrules in J9.1 and J9.3. Its DIN plug has a built-in
+LED, so + matters; identify it first (`ASSEMBLY.md`).
 
 | TP1 pin | Net |
 |---|---|
@@ -398,11 +415,12 @@ and travel once installed, under pressure. The board and firmware use function n
 
 - **At rest, both coils off:** K1 sits on NC, so `RELAY_24V` drives
   `VALVE_CLOSE` and the valve runs **closed**. K2 is open, so nothing can
-  reach the open wire.
+  reach the open wire or the solenoid.
 - **Opening needs both relays on:** K1 on connects `RELAY_24V` to
-  `VALVE_OPEN_FEED`, K2 on passes it to `VALVE_OPEN`.
-- **Either relay dropping out stops the open drive.** K1 dropping out
-  drives the valve closed.
+  `VALVE_OPEN_FEED`, K2 on passes it to `VALVE_OPEN`, which drives the
+  valve open and holds the solenoid open.
+- **Either relay dropping out stops the open drive** and shuts the
+  solenoid. K1 dropping out drives the valve closed.
 - **Float interlock, in copper:** the float's NC contact sits between
   `+5V` (J5.1) and `FLOAT_OUT` (J5.2), and `FLOAT_OUT` is the coil
   supply for both relays. Water lifts the float, the contact opens,
@@ -431,9 +449,9 @@ J9.3 is `GND`, K1 COM is `RELAY_24V`, D1 and D2 have their anodes on
   measured common on 20 Sep.
 - The enclosure loses its relay bay.
 
-**F3 stays.** A pinched valve cable would otherwise short the 8 A
-supply through board traces. The valve draws 0.25 A while running;
-500 mA hold keeps F3 cold in normal use.
+**F3 stays, now 1.1 A.** A pinched valve or solenoid cable would
+otherwise short the 8 A supply through board traces. Load while filling
+is ≈0.73 A (solenoid 34 Ω plus valve 0.03 A).
 
 ### Why the probes are fed through the board
 
@@ -445,23 +463,29 @@ pinched probe cable.
 
 - **RS-485 bias:** 680/120/680 at 3.3 V gives 268 mV idle differential,
   above the 200 mV threshold. The THVD1406 has built-in fail-safe too.
+  Board 1, unpowered: A–B ≈110 Ω, A–3V3 700 Ω, B–GND 712 Ω.
 - **Flow divider:** R6/R7 bring a 5 V signal down to 3.33 V at D27.
   The sensor drives its output high itself (internal pull-up), and the
   20 kΩ leg pulls `FLOW_IN` low between pulses.
 - **Float divider:** R8/R9 bring `FLOAT_OUT` down to 3.33 V at D33.
   High when dry. When tripped, `FLOAT_OUT` is pulled to ground through
   R9 (or through a coil and its MOSFET), so D33 reads low. **The
-  firmware must not enable GPIO33's internal pull-up** (section 7,
-  firmware): about 45 kΩ against the 20 kΩ leg leaves the pin near
-  1.0 V when tripped, which is not a valid low.
+  firmware must not enable GPIO33's internal pull-up**: about 45 kΩ
+  against the 20 kΩ leg leaves the pin near 1.0 V when tripped, which
+  is not a valid low. Removed from the yaml 26 Oct.
 - **Coil current:** 2 × 72 mA from `+5V` through the float contact,
   within the float's 1.2 A rating and the buck's capacity. C4 covers
   the switch-on inrush.
 - **Flow sensor current:** 2 mA at 5 V, measured 2 Oct. Negligible.
 - **Probe return current:** 40 to 60 mA through J2.2/J3.2 into the
   pour. Not a defect.
-- **Valve return current:** up to 0.25 A running through J9.3 into the
-  pour on the right side, away from the RS-485 and ESP32 ground.
+- **Valve and solenoid return current:** up to ≈0.75 A while filling,
+  through J9.3 into the pour on the right side, away from the RS-485
+  and ESP32 ground.
+- **F2 load:** ≈0.9 A while filling (solenoid, probes, buck input)
+  against 1.1 A hold at 23 °C. PTC hold current falls when warm. Measure
+  at DC2 on the first wet fills; a 1.5 A hold 1812 part fits the same
+  pads if needed.
 
 ---
 
@@ -471,7 +495,7 @@ pinched probe cable.
 
 | Cap on | Supply to J4.1 |
 |---|---|
-| **pins 1 to 2** | **5 V. Chosen, 2 Oct** |
+| **pins 1 to 2** | **5 V. Chosen, 2 Oct. Fitted on board 1** |
 | pins 2 to 3 | 3.3 V |
 
 ### R6, R7 and R10, set by the flow sensor bench test
@@ -493,7 +517,7 @@ SB3 no longer exists. There is no relay module jumper to set.
 |---|---|
 | Model | YF-B1-S, stainless body, G½ both ends |
 | Material | Scratch test inside the thread: grey, passes. Rotor and inner housing are plastic ("stainless steel exterior") |
-| Thread | About 9 mm per side, about 20.1 mm measured outside diameter. Seals with a flat washer on the face, so the mating fittings need flat-face unions or nuts with gaskets |
+| Thread | About 9 mm per side, about 20.1 mm measured outside diameter. Seals with a flat washer on the face |
 | Direction | Inlet 15.4 mm, outlet 13.5 mm. Follow the arrow on the body |
 | Supply | Listing: 3.5 to 24 V (another table says 5 to 24 V). Run at 5 V |
 | Current | 2 mA at 5 V |
@@ -501,7 +525,7 @@ SB3 no longer exists. There is no relay module jumper to set.
 | Output | **Internal pull-up.** Yellow sits at 5 V idle and averages down while spinning. Spec: high level above 4.5 V at 5 V, 50 % ±10 % duty |
 | Pulse formula | f (Hz) = 18 × Q (L/min) − 3, ±3 % from 2 to 6 L/min. Table starts at 2 L/min |
 | Pulses per litre | 1080 − 180/Q. **About 990 at 2 L/min** (listing's 1077 is the high flow figure). Use 990 as the start K factor |
-| Still open | Calibrate K with water at the real restricted flow: fill 1 or 2 litres into a jug, divide pulses by litres, three runs, average |
+| Still open | Calibrate K with water at the real restricted flow, installed: fill 1 or 2 litres into a jug, divide pulses by litres, three runs, average |
 
 ---
 
@@ -586,17 +610,26 @@ F and G: clean except two accepted errors inside the LM2596 footprint
   parts (DC2, the 3-pin terminals, SB2, TP1) and raise quantities for the
   number of boards you will populate.
 
+### If there is ever a revision H
+
+Not planned. Noted from assembly so nothing gets lost:
+
+- F3 footprint already takes the 1.1 A part; change the BOM entry to
+  C142747
+- Consider a larger F2 (1.5 A hold) given the solenoid load
+- U3 socket pads unchanged; the direct solder worked
+
 ---
 
 ## 7. Pre-order checklist, revision G
 
-### Must do, in order
+**All closed. Ordered 2 Oct, arrived 16 Oct, board 1 assembled 26 Oct.**
 
 | # | Item | Status |
 |---|---|---|
 | G1 | **Bench: valve wires and SR rail.** BL blue opens, BR brown closes, SR yellow common, as labelled. Stops by itself at both ends. **SR on minus: common is the negative rail** | **Done 28 Sep** |
 | G2 | Find the 1N4007s (four needed: D1 to D4) | **Done 28 Sep**, plenty |
-| G3 | Parts checked on LCSC: F2 C142747, F3 C462518, K1/K2 C35449, Q1/Q2 C20917. Read the relay and MOSFET pin drawings, then meter check relay NC/NO | **Done.** Pins in section 1. **NC/NO confirmed on a real relay 2 Oct** |
+| G3 | Parts checked on LCSC: F2 C142747, F3 C462518, K1/K2 C35449, Q1/Q2 C20917. Read the relay and MOSFET pin drawings, then meter check relay NC/NO | **Done.** Pins in section 1. **NC/NO confirmed on a real relay 2 Oct.** F3 later changed to C142747 (25 Oct) |
 | G4 | **Schematic**: remove J6 and SB3; add K1, K2, Q1, Q2, R11, R12, D1 to D4, F3, J9; R4/R5 to gate pull-downs; move J5. Net labels per section 4. Schematic DRC | **Done 28 Sep.** Netlist export diffed against section 4: all 26 nets match |
 | G5 | **Board outline to 130 × 80**, move the two right mounting holes to X 126 | **Done 28 Sep** |
 | G6 | **Place** per section 3. Rip up the old right side (J6, J5, SB3, DC2) | **Done 28 Sep.** DC2 left at centre Y about 16.5; the enclosure follows the board instead (JACK_Y) |
@@ -605,10 +638,10 @@ F and G: clean except two accepted errors inside the LM2596 footprint
 | G9 | Rebuild the pour **over the full 130 × 80**, add the GND vias, DRC with the connection check on: no ratsnest lines left | **Done 28 Sep** |
 | G10 | **Netlist export diffed against section 4** | **Done 28 Sep.** PCB netlist identical to the schematic netlist, which matched section 4 |
 | G11 | 3D view: J2 to J5 and J9 wire entries face the edge; relay and diode orientation | **Done 28 Sep** |
-| G12 | Gerber export and preview | **Done 2 Oct.** Final round: pours rebuilt, DRC (only the two U3 errors), re-exported, bottom pour and 130 × 80 outline checked in the preview. Old zip discarded |
-| G13 | 1:1 paper print, checked against the parts on hand | **Done 2 Oct.** ESP32, buck module and the relay pattern (paper over the old module's solder joints) all line up. Terminals and DC2 not on hand at the time; library footprints for known LCSC parts, terminal pitch already measured |
+| G12 | Gerber export and preview | **Done 2 Oct** |
+| G13 | 1:1 paper print, checked against the parts on hand | **Done 2 Oct** |
 | G14 | JLC order number location (`JLCJLCJLCJLC`, or paid removal) | **Done 2 Oct** |
-| G15 | **Order JLC + LCSC in one cart** | **Done 2 Oct, evening.** JLC production starts 5 Oct |
+| G15 | **Order JLC + LCSC in one cart** | **Done 2 Oct, evening** |
 
 ### Order settings (JLCPCB), as ordered
 
@@ -626,36 +659,26 @@ F and G: clean except two accepted errors inside the LM2596 footprint
 
 ### Firmware changes when moving from the breadboard to the PCB
 
-`waterfilter.yaml` stays breadboard-correct until the board is in use.
-At the switch-over:
+**Done 26 Oct**, not flashed yet:
 
-1. **GPIO25 and GPIO26: remove `inverted: true`.** The MOSFETs switch a
-   relay on when the pin goes high. Keep `restore_mode: ALWAYS_OFF`.
+1. **GPIO25 and GPIO26: `inverted: true` removed.** The MOSFETs switch a
+   relay on when the pin goes high. `restore_mode: ALWAYS_OFF` kept.
    Getting this wrong energises both relays at boot, which opens the
    valve.
-2. **GPIO33: remove `pullup: true`.** The R8/R9 divider sets the level.
-   Keep `inverted: true` (low = tripped).
-3. **Remove `flow_control_pin: GPIO4`.** The THVD1406 is auto-direction.
-4. Update the header comments: the float breaks the coil supply on the
+2. **GPIO33: `pullup: true` removed.** The R8/R9 divider sets the level.
+   `inverted: true` kept (low = tripped).
+3. **`flow_control_pin: GPIO4` removed.** The THVD1406 is auto-direction.
+4. Header comments updated: the float breaks the coil supply on the
    board, and there is no JD-VCC jumper any more.
 5. **GPIO27 (flow):** no internal pull-up; the sensor drives the line.
    K factor 990 pulses per litre until calibrated (section 5).
 
-### Bench, while the boards are on the way
+### Bring-up
 
-- Flow K factor calibration on the breadboard, water at 2 L/min; this also gives the real flow rate
-- Re-time the valve with the stainless body fitted
-- Plumb the run as the AliExpress parts arrive (BOM.md, Plumbing)
-
-### Bench, after the boards arrive
-
-- DC2 centre pin continuity to the rear lug (checks the footprint; the brick itself is confirmed centre-positive)
-- **First power-up without the ESP32 and buck module seated**: 24 V in,
-  nothing warm, 24 V after F2 and on K1 COM; then the buck alone, `+5V` at TP1 pin 1;
-  then seat the ESP32, `+3.3V` at TP1 pin 3
-- **Relay test before the valve is connected:** both relays click on
-  from their GPIOs and release cleanly; both stay off through a reboot;
-  lifting the float cuts both
+**Power stages done 25 to 26 Oct** (no shorts, fuses, buck 5.01 V,
+ESP32 3.28 V). Remaining steps, in order, are in `claude/ASSEMBLY.md`:
+flash, relay test with J5 bridged and the valve disconnected, Modbus
+self-echo check, flow sensor, solenoid polarity, then J9.
 
 ### Closed
 
@@ -667,16 +690,25 @@ At the switch-over:
 | C4 polarity | + pad on `+5V` |
 | DC2 pad 1 | Rear pad, centre pin, on `+24V` |
 | F1 datasheet | LUTE 1206L010/60NRL: 100 mA hold, 250 mA trip, 60 V |
-| F3 part | C462518, SMD1812P050TF/60 |
+| F3 part | **C142747, 1.1 A** (25 Oct; designed as C462518) |
 | Relay release at 3.3 V drive | **No longer needed (G)**, MOSFET drivers |
-| Relay NC/NO position | **2 Oct:** confirmed on a real SRD-05VDC-SL-C, matches the footprint |
+| Relay NC/NO position | **2 Oct:** confirmed on a real SRD-05VDC-SL-C, matches the footprint. **26 Oct:** confirmed on board 1 |
 | Flow sensor supply and output type | **2 Oct:** 5 V, internal pull-up. SB2 1 to 2, R6 10 kΩ, R7 20 kΩ, R10 not fitted |
 | Float switch rating | 1.2 A, 20 W; flipped to NC (opens when lifted); wire to stem isolation OL. Bench 30 Sep |
 | Order | **2 Oct:** JLCPCB board and LCSC parts ordered together |
+| Board 1 power-up | **26 Oct:** 24 V after F1/F2/F3, 5.01 V, 3.28 V, nothing warm |
 
 ---
 
 ## 8. Revision history
+
+### Assembly, board 1 (25 and 26 Oct 2026), no copper change
+
+| Change | Why |
+|---|---|
+| **F3 fitted as C142747, 1.1 A** | Solenoid coil 34 Ω ≈ 0.7 A, over the 500 mA part |
+| **U3 soldered directly**, no socket | Bb's choice; M3 standoffs carry it |
+| Firmware switched to the PCB version | Section 7 |
 
 ### G, from F (27 and 28 Sep 2026)
 | Change | Why |

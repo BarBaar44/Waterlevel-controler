@@ -9,24 +9,26 @@ Board parts sourced from LCSC, everything else via nl.aliexpress.com
 unless noted.
 
 Updated 2 Oct 2026: **PCB and LCSC parts ordered.** Revision G
-(relays on the board). Updated 3 Oct 2026: **water path reordered, flow
-sensor first after the shutoff**; plumbing fittings follow from that.
-Spare enclosure gland for a future backup solenoid. **Upper chamber lid
-now has four holes, so three stainless M16 tank glands are needed, not
-two.** Updated 9 Oct 2026: **backup solenoid ordered** (version 2
-part, bought early). Changes recorded at the bottom.
+(relays on the board). Updated 3 Oct 2026: water path reordered, spare
+enclosure gland, four-hole lid. Updated 9 Oct 2026: backup solenoid
+ordered. Updated 16 Oct 2026: rev G PCB, restrictor and solenoid
+arrived; plumbing moved to `PLUMBING.md`. **Updated 26 Oct 2026: board 1
+assembled and power tested. F3 fitted as the 1.1 A part (solenoid coil
+34 Ω). Buck soldered directly, no socket.** Assembly record in
+`claude/ASSEMBLY.md`. **Updated 4 Nov 2026: enclosure is now a screwless
+snap fit print from `claude/BerkeyEnclosure.scad`, no inserts or screws;
+details in `claude/ENCLOSURE.md`.** Changes recorded at the bottom.
 
 ---
 
 ## Ordered 2 Oct 2026, JLCPCB + LCSC in one cart
 
-JLC is closed 1 to 4 Oct, production starts 5 Oct. Expect about 14
-days at the earliest.
+**PCB arrived 16 Oct, LCSC parts in hand. Board 1 assembled 25 to
+26 Oct.**
 
 **In hand, so not ordered:** buck modules, 1N4007, ESP32 DevKit,
 DC-005 barrel jacks, 3-pin 5.08 mm terminals (J4, J9), male header
-strip (SB2, TP1), jumper caps, M3 × 6 screws (used instead of M3 × 8;
-4.4 mm thread engagement in the inserts, enough).
+strip (SB2, TP1), jumper caps, M3 screws.
 
 ### LCSC
 
@@ -39,9 +41,9 @@ some 0805 passives to its minimum (50 or 100).
 | Relay SRD-05VDC-SL-C | C35449 | 4 | K1, K2 |
 | AO3400A | C20917 | 5 | Q1, Q2 |
 | PTC 1206L010/60NRL, 100 mA | C18198325 | 2 | F1 |
-| PTC 1812L110/33MR, 1.1 A | C142747 | 2 | F2. The spare can also go in F3's place if a future solenoid draws more than about 8 W |
-| PTC SMD1812P050TF/60, 500 mA | C462518 | 2 | F3 |
-| Female header 1×15, 2.54 mm | C7499333 | 5 | U1, U4, and U3's 4-pin socket cut from a spare strip |
+| PTC 1812L110/33MR, 1.1 A | C142747 | 2 | F2. **Also F3 since 25 Oct**: board 1 used one for F2 and one for F3. **Board 2 needs two more** |
+| PTC SMD1812P050TF/60, 500 mA | C462518 | 2 | ~~F3~~ **Spares.** Too small for the solenoid |
+| Female header 1×15, 2.54 mm | C7499333 | 5 | U1, U4. (U3 socket no longer used, buck soldered directly) |
 | Terminal WJ500V-5.08-04P | C42377749 | 4 | J2, J3 |
 | Terminal WJ500V-5.08-02P | C8465 | 2 | J5 |
 | 680 Ω 0805 | C2907340 | 10 | R1, R2, R11, R12 |
@@ -59,15 +61,16 @@ open-collector output). The sensor runs at 5 V with its own pull-up.
 
 Carrier PCB rev G, 130 × 80 mm, 2 layer, 1.6 mm, lead-free HASL,
 1 oz, order number at a specified location, flying probe test, qty 5.
+**Arrived 16 Oct.**
 
 ### AliExpress (nl.aliexpress.com), ordered 28 Sep
 
 | Part | Order | For |
 |---|---|---|
-| Cable gland M16 × 1.5, nylon, clamp 4 to 8 mm, metric, with locknut | 5-pack | Probes, 2 used. For strain relief; IP rating irrelevant, the box is away from water (28 Sep) |
-| Cable gland M12 × 1.5, nylon, clamp 3 to 6.5 mm, metric, with locknut | 5-pack | Flow, float, valve, 3 used, plus the spare solenoid hole later. Cheapest that fits |
-| M3 heat-set inserts, M3 × L5 × OD4.2 | a pack | 8 used: lid bosses and board standoffs (4.0 mm holes) |
-| M3 nylon or brass standoffs, height = U3 socket height, + screws | 2 | Buck module support. Measure the socket height first |
+| Cable gland M16 × 1.5, nylon, clamp 4 to 8 mm, metric, with locknut | 5-pack | Probes and J9 valve plus solenoid, 3 used. For strain relief; IP rating irrelevant, the box is away from water (28 Sep) |
+| Cable gland M12 × 1.5, nylon, clamp 3 to 6.5 mm, metric, with locknut | 5-pack | Flow and float: 2 used |
+| M3 heat-set inserts, M3 × L5 × OD4.2 | a pack | **Not used since 3 Nov**: the snap fit enclosure needs no inserts. Spares |
+| M3 nylon or brass standoffs + screws | 2 | Buck module support, now under the **directly soldered** module |
 
 ---
 
@@ -79,49 +82,49 @@ Carrier PCB rev G, 130 × 80 mm, 2 layer, 1.6 mm, lead-free HASL,
 | QDY30A-B level probe, 0–1 m, RS-485 | 2 | 24 V. Addresses set: 1 = upper, 2 = lower |
 | Valve motor | 1 | ACARPS, DC 12–24 V, 6 W, **15 s travel**, 8 Nm, IP54. Wires, **confirmed 28 Sep: BL blue opens, BR brown closes, SR yellow common, as labelled.** Stops by itself at both ends: **0.03 A max moving, 0.00 A stopped, 10 to 11 s travel** (28 Sep, bench, no water pressure). **This is the primary** |
 | Valve motor, spare | 1 | 6 Nm, **12 V**, travel time unspecified. 12 V on a 24 V rail is disqualifying. Drawer spare only |
-| Valve body, stainless | 1 | **Interchangeable with the brass body** |
+| Valve body, stainless | 1 | **Interchangeable with the brass body.** Female G½ both ends |
 | Valve body, brass | 1 | Superseded by the stainless one |
-| Manual ball valve, upstream shutoff | 1 | **Received. Male/male.** Joins the flow sensor through a flat-face union (see Plumbing) |
-| 24 V DC 8 A PSU | 1 | **Brick with a fixed cable and barrel plug.** Plugs straight into DC2. **Plug fit and centre-positive polarity confirmed 28 Sep** (already powered this build). Its own short-circuit protection covers its cable; F2 on the board covers everything after DC2 |
-| 2-channel relay module | 1 | Songle SRD-05VDC-SL-C. Stays on the **breadboard** until the PCB is in use, then becomes a spare. The PCB carries its own relays (G) |
+| Manual ball valve, upstream shutoff | 1 | **Received. Male G½ both ends.** Outlet feeds the restrictor through MLCP pipe (see `PLUMBING.md`) |
+| **Adjustable flow restrictor** | 1 | **Arrived 16 Oct. 90° body, female G½ both ends.** Forms the horizontal to vertical turn after the shutoff, directly before the flow sensor. Scratch test and flow arrow still to check |
+| **Backup solenoid** | 1 | **Arrived 16 Oct.** Stainless NC, ½\", DC24V, NBR. Female G½ both ends. **Fitted in the first build.** Coil 34 Ω, direct acting. See "Backup solenoid" |
+| 24 V DC 8 A PSU | 1 | **Brick with a fixed cable and barrel plug.** Plugs straight into DC2. **Plug fit and centre-positive polarity confirmed 28 Sep.** Its own short-circuit protection covers its cable; F2 on the board covers everything after DC2 |
+| 2-channel relay module | 1 | Songle SRD-05VDC-SL-C. **Spare** now the board carries its own relays |
 | MAX485 module (HW-97) | 1 | Keep. The working breadboard transceiver and the fallback |
 | RS-485 module, MAX13487E, red | 5 | 5 V part. Not used in this design. Spares |
-| 1N4007 | **4 needed** | **Confirmed in stock 28 Sep, plenty.** D1, D2 valve flyback and D3, D4 relay coil flyback, all on the board (G) |
-| LM2596 buck module | 1 | **Confirmed in stock 28 Sep, plenty.** Same module type as used on an earlier board with this footprint |
+| 1N4007 | **4 per board, plus 1 for the solenoid plug** | **Confirmed in stock 28 Sep, plenty.** D1, D2 valve flyback and D3, D4 relay coil flyback on the board; one more across the solenoid coil inside its DIN plug |
+| LM2596 buck module | 1 | **Confirmed in stock 28 Sep, plenty.** Soldered directly on board 1, preset to 5.0 V first |
 | DC-005 barrel jacks, 3-pin 5.08 mm terminals, male header strip, jumper caps | — | **Confirmed in hand 2 Oct.** DC2, J4, J9, SB2, TP1 |
-| Flow sensor YF-B1-S, stainless | 1 | **Arrived 1 Oct, bench tested 2 Oct.** 5 V, internal pull-up, about 990 pulses/L at 2 L/min (start value). ±3 % band 2 to 6 L/min. Rated for line pressure; mounted first after the shutoff, so permanently pressurised |
-| Float switch, stainless, M10 × 1.5, NC | 2 | **Arrived 30 Sep.** One 45 mm stem, one 75 mm. Both pass the meter check. **Only one is fitted**; choice waits for the lid |
+| Flow sensor YF-B1-S, stainless | 1 | **Arrived 1 Oct, bench tested 2 Oct.** 5 V, internal pull-up, about 990 pulses/L at 2 L/min (start value). ±3 % band 2 to 6 L/min. **Male G½ both ends, flat face.** Rated for line pressure; directly after the restrictor, permanently pressurised |
+| Float switch, stainless, M10 × 1.5, NC | 2 | **Arrived 30 Sep.** One 45 mm stem, one 75 mm. Both pass the meter check. **Only one is fitted: the 75 mm** (lid arrived 10 Oct) |
+| Stainless lid, 22 cm raised pot cover | 2 | **Arrived 10 Oct**, perfect fit. Once drilled, it is drilled |
+| Cable glands, jumpers, nylon nuts, brass inserts | — | **Arrived 6 Oct** |
 | Brass YF-B1 flow sensor | 1 | Bench part only |
 | Heatshrink and hook-up wire | — | Enough for the float switch cable extension |
 
 > **The lead question is closed by a screwdriver.** The valve body is
 > interchangeable between the two motors on hand, and a stainless body is
 > already owned. Fit the 8 Nm 24 V motor to the stainless body. Check stem
-> engagement and mounting screws before assuming it drops on, and measure
-> the stainless body's thread against the existing fittings — if the brass
-> one is BSP and the stainless is NPT, the problem has moved to the
-> plumbing.
+> engagement and mounting screws before assuming it drops on.
 
-## On order (AliExpress)
+## Still to buy
 
 | Part | Qty | Note |
 |---|---|---|
-| Adjustable flow restrictor, male/female | 1 | **Adjustable, confirmed.** Sits between the flow sensor and the valve. Check which end is the inlet on arrival: it decides the far end of the sensor's outlet union |
-| Cable gland, M16 × 1.5, 304 stainless, EPDM | **2 ordered, 3 needed** | One for the lower chamber port in the upper chamber's base, two in the lid: upper probe, and the lower probe's cable on its way out. **Order one more** (3 Oct) |
-| Stainless lid, 22 cm raised pot cover | 2 | Comes in pairs. Once drilled, it is drilled |
+| **Plumbing fittings, 16 × 2 MLCP to G½** | 10× Sanivesk Schroefbus 16x2 × 1/2" (Gamma 205118), 7× G½ male × male nipple | **Sanivesk at Gamma since 20 Oct** (klima.pt RTM: 2 to 6 weeks). In-store checks in `PLUMBING.md`. RTM stays the fallback |
+| EPDM flat gaskets ½\", drinking water | about 20 | One per joint plus spares. `PLUMBING.md` |
+| Cable gland, M16 × 1.5, 304 stainless, EPDM | **3 needed, 2 ordered** | One for the lower chamber port in the upper chamber's base, two in the lid. **Order one more** (3 Oct) |
 | EPDM washer, M16 × 30 × 3 mm | pack of 50 | Two per gland, **six total** |
-| EPDM washer, M10 × 16 × 1.5 mm | pack of 50 | Two for the float switch. **Not the 3 mm** — the float has its own O-ring and thread engagement is short |
+| EPDM washer, M10 × 16 × 1.5 mm | pack of 50 | Two for the float switch. **Not the 3 mm** |
 | Step drill | 1 | **Four holes** in thin stainless. A twist bit grabs and tears |
-
-> **Flow sensor fittings:** the YF-B1-S seals with a flat washer on its
-> face, so the parts either side need flat-face unions or nuts with
-> gaskets, not a taper thread into PTFE tape. Follow the arrow.
+| PTC 1812L110/33MR, C142747 | 2 | **For board 2** (F2 and F3), next LCSC order |
+| PTC, 1812, **1.5 A hold**, 30 V or more | 1 or 2 | **Only if F2 runs hot or trips** on the first wet fills. Same footprint. Pick the part on LCSC at that point |
 
 ---
 
 ## Carrier board, soldered parts
 
-All LCSC. Reference designators match NETLIST.md revision G.
+All LCSC. Reference designators match NETLIST.md revision G. **As
+fitted on board 1.**
 
 ### Semiconductor
 
@@ -130,15 +133,14 @@ All LCSC. Reference designators match NETLIST.md revision G.
 | U2 | THVD1406DR, SOIC-8 | C5215918 | 2 | 3.0–5.5 V, auto-direction, 500 kbps. Buy a spare |
 | **K1, K2** | Relay, Songle SRD-05VDC-SL-C | C35449 | 2 | **New in G.** 5 V coil, 10 A 30 V DC contacts. Same relay as on the module. Buy a spare |
 | **Q1, Q2** | N-MOSFET, AO3400A, SOT-23 | C20917 | 4 | **New in G.** Coil drivers, fully on from a 3.3 V gate. Cheap, buy spares |
-| D1 to D4 | 1N4007, DO-41 | owned | 4 | See Already owned |
+| D1 to D4 | 1N4007, DO-41 | owned | 4 | See Already owned. 0.55 V forward on the meter, board 1 |
 
 Running U2 from 3.3 V is the entire point: it removes the level-shifting
 divider and the `RO` pull-up. Do not power it from 5 V out of habit.
 
-**Hand solder this rather than paying for assembly.** One SOIC-8 on an
-otherwise through-hole board does not justify the JLCPCB assembly setup
-fee, the stencil, or the extra week. Fine tip, flux, drag solder, about a
-minute. The spare is the insurance.
+**Hand soldered** (board 1, 25 Oct). One SOIC-8 on an otherwise
+through-hole board does not justify the JLCPCB assembly setup fee.
+Flux, drag solder, then continuity on all eight legs.
 
 **RE and SHDN are real pins and both go to `+3.3V`.** See NETLIST.md
 section 1.
@@ -147,20 +149,20 @@ section 1.
 
 | Ref | Part | LCSC | Qty | Note |
 |---|---|---|---|---|
-| **F2** | PTC resettable fuse, Littelfuse 1812L110/33MR | C142747 | 2 | **Main fuse, on the board since G**, right behind DC2. 1.1 A hold, 1.95 A trip, 33 V, 20 A max. Whole board draws about 0.5 A at most. Buy a spare |
-| F1 | PTC resettable fuse, LUTE 1206L010/60NRL | C18198325 | 2 | Datasheet confirmed: 100 mA hold, 250 mA trip, 60 V, 40 A interrupt, 1.6 Ω. Between `+24V` and `PROBE_24V`. Buy a spare |
-| **F3** | PTC resettable fuse, PTTC SMD1812P050TF/60 | C462518 | 2 | **New in revision G.** Between `+24V` and `RELAY_24V`, protects the relay contacts and valve cable. 500 mA hold, 1 A trip, 60 V, 150 mΩ, 1812. Buy a spare |
+| **F2** | PTC resettable fuse, Littelfuse 1812L110/33MR | C142747 | 1 per board | **Main fuse**, right behind DC2. 1.1 A hold at 23 °C, 1.95 A trip, 33 V, 20 A max. **Carries ≈0.9 A during a fill** (solenoid 0.7, probes 0.1, 5 V side). Hold current derates when warm, roughly 80 % at 50 °C. **Measure at DC2 on the first wet fills**; 1.5 A hold part if it runs hot |
+| F1 | PTC resettable fuse, LUTE 1206L010/60NRL | C18198325 | 1 per board | Datasheet confirmed: 100 mA hold, 250 mA trip, 60 V, 40 A interrupt, 1.6 Ω. Between `+24V` and `PROBE_24V` |
+| **F3** | PTC resettable fuse, Littelfuse 1812L110/33MR | **C142747** | 1 per board | **Changed 25 Oct** from C462518 (500 mA). Between `+24V` and `RELAY_24V`, protects the relay contacts, valve and solenoid cables. Load ≈0.73 A while filling (solenoid 34 Ω + valve 0.03 A) |
 
 ### Connectors
 
 | Ref | Part | LCSC | Qty | For |
 |---|---|---|---|---|
 | U1, U4 | 1×15 female header, 2.54 mm | C7499333 | 2 | ESP32 socket, one per row, 25.4 mm apart |
-| U3 | 4-pin female header, 2.54 mm | C7499333 offcut | 1 | LM2596 socket |
+| U3 | **none** | — | — | **LM2596 soldered directly on header pins, M3 standoffs underneath** (25 Oct). The socket was dropped |
 | DC2 | DC-005-20A barrel jack | C130239 (owned) | 1 | 24 V in. **5.5 × 2.1 mm, not 2.5.** Flush with the board edge |
 | J2, J3 | WJ500V-5.08-04P | C42377749 | 2 | Probes. Pin 1 is the fused probe 24 V |
-| J4, **J9** | WJ500V-5.08-03P | C72334 (owned) | **2** | J4 flow sensor. **J9, new in G: valve out, silkscreen COM CLOSE OPEN left to right** |
-| J5 | WJ500V-5.08-02P | C8465 | 1 | Float switch. **Moves to the top edge (G)** |
+| J4, **J9** | WJ500V-5.08-03P | C72334 (owned) | **2** | J4 flow sensor. **J9: valve out, silkscreen COM CLOSE OPEN left to right.** OPEN and COM also take the solenoid, twin ferrules |
+| J5 | WJ500V-5.08-02P | C8465 | 1 | Float switch, top edge |
 | SB2 | 1×3 male header, 2.54 mm, PZ254V-11-03P | C2937625 (owned strip) | 1 | Flow sensor supply select. **Cap on 1 to 2, 5 V** |
 | TP1 | 1×6 male header, 2.54 mm, PZ254V-11-06P | C492405 (owned strip) | 1 | Test header: +5V, GND, +3.3V, A, B, GND |
 
@@ -193,7 +195,7 @@ All 0805.
 | Item | Qty | Note |
 |---|---|---|
 | 2.54 mm jumper cap | 1 | SB2. Owned |
-| M3 standoff, height = U3 socket height, + screws | 2 | Support the buck module through its two mounting holes. On order |
+| M3 standoff + screws | 2 | Support the soldered buck module through its two mounting holes |
 
 ---
 
@@ -201,9 +203,10 @@ All 0805.
 
 | Part | Qty | Note |
 |---|---|---|
-| Ferrule kit 0.25–1.5 mm² + crimper | 1 | Every stranded end into a screw terminal |
+| Ferrule kit 0.25–1.5 mm² + crimper | 1 | Every stranded end into a screw terminal. **Twin ferrules** at J9 OPEN and COM |
 | Shielded twisted pair, 2 × 2 × 0.34 | 5 m | A/B pair plus probe ground |
 | Valve cable, 3-core | as needed | BL blue to J9 OPEN, BR brown to J9 CLOSE, SR yellow to J9 COM, from J9 on the board out through the top wall to the valve. Measure its OD for the gland |
+| Solenoid cable, 2-core | as needed | DIN plug + to J9 OPEN, − to J9 COM, earth unused. **Shares one cable and the J9 gland with the valve** (30 Oct). **Find + first** (`ASSEMBLY.md`) |
 
 **Removed in G:** the 5-core Dupont relay cable, the JST XH pigtails and
 the bridge wire. Nothing inside the box is wired except the board.
@@ -217,12 +220,12 @@ in pin 1, green GND in pin 2, blue A in pin 3, yellow B in pin 4.
 
 | Ref | Part | Qty | Note |
 |---|---|---|---|
-| U3 | LM2596 buck module, 24 V → 5 V | 1 | Owned. 40 V input rating. **Not MP1584**, 28 V max is too close to 24 V |
+| U3 | LM2596 buck module, 24 V → 5 V | 1 | Owned. 40 V input rating. **Not MP1584**, 28 V max is too close to 24 V. Soldered directly, **5.01 V** measured |
 | — | SS34 Schottky, optional | 1 | In series with `+24V` if reverse polarity protection is wanted. Costs 0.4 V, irrelevant at 24 V |
 
-3.3 V comes from the ESP32's own regulator. Nothing else on the board
-draws from it beyond U2 and a few resistors, well inside what the AMS1117
-supplies.
+3.3 V comes from the ESP32's own regulator (**3.28 V** measured). Nothing
+else on the board draws from it beyond U2 and a few resistors, well
+inside what the AMS1117 supplies.
 
 A barrel jack hides polarity in a way a screw terminal did not, and
 centre-negative supplies exist. The LM2596 will not survive 24 V
@@ -230,12 +233,14 @@ backwards. **This brick is confirmed centre-positive** (28 Sep).
 
 **No heatsink on U3 (28 Sep).** The 5 V load is about 0.3 to 0.4 A
 (ESP32 plus two relay coils at about 72 mA each, plus the flow sensor).
-At 24 V in, the module loses roughly 0.5 to 0.7 W, spread over the IC,
-diode and inductor. An LM2596 module handles well over 1 A without a
-heatsink.
+At 24 V in, the module loses roughly 0.5 to 0.7 W.
+
+**24 V budget during a fill:** solenoid ≈0.7 A, valve 0.03 A, probes
+≈0.1 A, buck input ≈0.1 A. ≈0.9 A through F2. Between fills ≈0.15 A.
 
 **Flashing is over OTA.** First flash and any recovery happen with the
-module out of its socket, so USB 5 V and `VIN` never meet.
+ESP32 lifted out of its sockets, so USB 5 V and `VIN` never meet. The
+buck stays on the board.
 
 ---
 
@@ -252,99 +257,71 @@ involved. Full description in NETLIST.md section 4, picture in
 across the valve windings. **COM is on the negative rail (bench test,
 28 Sep)**, so the anodes go to COM (GND), cathode bands to OPEN and
 CLOSE. That direction is fixed in copper. D3 and D4 sit across the
-relay coils, cathode to `FLOAT_OUT`. All four are 1N4007.
+relay coils, cathode to `FLOAT_OUT`. All four are 1N4007. **K1 at rest
+checked 26 Oct:** F3.2 beeps to J9 CLOSE, not to OPEN or GND.
 
 ---
 
 ## Enclosure
 
-Printed, from `claude/BerkeyEnclosure.FCMacro` (FreeCAD, parametric).
-**154 × 112 × 40 mm** base plus a 3 mm lid.
+Printed, **screwless snap fit**, from `claude/BerkeyEnclosure.scad`
+(OpenSCAD). **136.5 × 99 × 27.7 mm** with the lid on. Full design,
+build steps and pre-print checks in `claude/ENCLOSURE.md`. First snap
+fit print 4 Nov fitted well but felt a bit fragile; walls and lid went
+from 1.6 to 2.0 mm for the reprint.
 
 | Part | Qty | Note |
 |---|---|---|
-| Printed base and lid | 1 | PETG or ASA rather than PLA if it sits anywhere warm |
-| M3 heat-set insert | 8 | 4 for the lid bosses, 4 for the board standoffs. 4.0 mm hole in the print |
-| M3 × 6 screw | 8 | Lid and board. Owned |
-| Cable gland, **M16 × 1.5**, nylon PA66, IP68, with locknut | 2 (5 in hand) | J2 and J3 probes, top wall. **Clamping range 4 to 8 mm** for the 7 mm probe lead |
-| Cable gland, **M12 × 1.5**, nylon PA66, IP68, with locknut | 3 now, 4 later (5 in hand) | J4 flow, J5 float and J9 valve, all top wall. The fourth goes in the spare right-wall hole when a solenoid is fitted. **Clamping range 3 to 6.5 mm.** Measure the valve lead first: over 6 mm, use an M16 there and change its hole in the macro |
-| **Blanking plug, M12 × 1.5**, nylon, with locknut | 1 | **New 3 Oct.** Closes the spare right-wall hole until it is used |
-| Wall bracket or shelf | 1 | Above the tanks, never below. Four mounting ears on the base |
+| Printed base and lid | 1 | **PETG** (ASA at its strain limit for the snap arms, PLA for fit tests only). Lid flush in a rebate, four snap arms click into windows in the walls; release by pushing a hook in through its window with a small screwdriver. Board held on printed pegs and pressed down by lid columns. Tilted vent slots in the walls, none in the lid. Labels engraved in the lid |
+| Screws, inserts | 0 | **None** since 3 Nov |
+| Cable gland, **M16 × 1.5**, nylon PA66, IP68, with locknut | **3** (5 in hand) | J2 and J3 probes and J9 valve plus solenoid (since 7 Nov), top wall. **Clamping range 4 to 8 mm** for the 7 mm probe lead. Locknut flats top and bottom (0.45 mm to the lid) |
+| Cable gland, **M12 × 1.5**, nylon PA66, IP68, with locknut | **2** (5 in hand) | J4 flow and J5 float, top wall. **Clamping range 3 to 6.5 mm** |
+| Mounting | — | **Taped** to the cupboard side, no holes or ears |
 
-| Wall | Glands |
+| Wall | Openings |
 |---|---|
-| Top | J2 probe (M16), J3 probe (M16), J4 flow (M12), J5 float (M12), J9 valve (M12) |
-| Right | the DC2 plug tube, and **one spare M12 hole level with J9** (blanking plug) for a future backup solenoid |
-| Left, bottom | none |
-
-The spare hole is on the right wall because the top wall has no room:
-between J5 and J9 two M12 locknuts would clash, and right of J9 the
-hole would cut into the corner screw boss.
+| Top (cable side) | J2 probe (M16), J3 probe (M16), J4 flow (M12), J5 float (M12), J9 valve and solenoid (M16 since 7 Nov) |
+| Right | plain 11.5 mm hole for the right-angled DC2 plug |
+| Left, bottom | vents and snap windows only |
 
 **Metric thread only.** PG9 and PG11 glands look almost identical and
 do not fit the 12.3 and 16.3 mm holes. Locknut on the inside.
 
-> **The barrel jack costs an IP65 face, and that is accepted.** A printed
-> tube bridges the gap and guides the plug in, so power disconnects from
-> outside. The box is splash resistant, not sealed. That is fine above
-> the tanks in a dry room.
+> **The barrel jack costs an IP65 face, and that is accepted.** The box
+> is splash resistant, not sealed. That is fine above the tanks in a dry
+> room.
 
-**Measure before printing:** LM2596 height in its socket (sets the box
-height, 30 mm above the board allowed), the DC2 hole centre height above
-the board (6.5 mm assumed), and the gland clamping ranges.
+**Measure before printing:** gland locknut sizes (the collision check
+uses estimates and flags the probe nuts as tight), the longest lead
+under the board (must stay under the 3 mm standoffs). Full list in
+`claude/ENCLOSURE.md` section 5.
 
 ---
 
 ## Plumbing
 
-Order along the run (**3 Oct 2026**):
-
-supply → manual shutoff (male/male) → **union 1** → flow sensor (arrow
-with the flow) → **union 2** → adjustable restrictor → valve → lid inlet
-
-The flow sensor goes first so it stays full of water at mains pressure
-between fills and reads from the first second of a fill. The restrictor
-stays after it: pressure collapses past a restrictor. See
-`physical-layout.html` for the reasoning.
-
-| Part | Qty | Note |
-|---|---|---|
-| Uponor 16 mm MLCP to ½" BSP compression fitting | 1 | Supply transition |
-| **Union 1:** flat-face union, G½ swivel nut with flat washer × G½ **female** | 1 | Shutoff's male outlet into the female end, swivel nut onto the sensor inlet. Stainless |
-| **Union 2:** flat-face union, G½ swivel nut with flat washer × G½ to suit the restrictor | 1 | Swivel nut onto the sensor outlet. Far end **male** if the restrictor's female end is its inlet, **female** if its male end is. Check the restrictor's arrow before buying. Stainless |
-| G½ fittings, nipples, adapters | as needed | Restrictor to valve, valve to inlet pipe. Match actual thread on the real parts. **Leave a straight G½ section or a union directly after the valve**, so a backup solenoid drops in later |
-| PTFE tape | 1 | Taper threads only, never on the flow sensor's flat faces |
-
-> **The restrictor is not a nice-to-have.** At the current unrestricted
-> estimate of **~7.5 L/min**, about **1.9 litres** arrives after the stop
-> decision, roughly 5 cm of depth. At 2 L/min it is about 500 mL.
->
-> **That 7.5 L/min is an estimate, not a measurement.** Record the real
-> unrestricted rate in the K-factor session.
->
-> **Set it to 2 L/min** by watching litres per minute in Home Assistant,
-> in the same session that calibrates the flow sensor K-factor against a
-> kitchen scale. Record the handle position. Do not run a fill
-> unrestricted even once.
->
-> Calibrate the K-factor at the rate you will actually run, not at full
-> bore. Start value 990 pulses/L. 2 L/min is the bottom edge of the
-> sensor's ±3 % band; if the runs scatter, 2.5 L/min is inside it for
-> about 125 mL more overshoot.
+**Moved to `PLUMBING.md` (16 Oct).** In short: supply → shutoff →
+restrictor (90°) → flow sensor → ball valve → backup solenoid → lid
+inlet, MLCP pipe between every component, all threads G½, a flat EPDM
+gasket at every joint, KIWA certified fittings only. Fittings: Sanivesk
+at Gamma (since 20 Oct), Uponor RTM from klima.pt as the fallback.
 
 ---
 
-## Backup solenoid (version 2, ordered 9 Oct)
+## Backup solenoid (first build, ordered 9 Oct, arrived 16 Oct)
 
-**Ordered 9 Oct 2026:** AliExpress stainless NC solenoid, "2W series",
-½" (DN15), **DC24V, NBR seal**, about €25.59. Viton rejected: it only
-pays off with hot water, oils or chlorine, and Dutch tap water is cold
-and normally unchlorinated. Neither seal is drinking water certified on
-this listing, so the extra €3 bought nothing.
+**Ordered 9 Oct 2026, arrived 16 Oct:** AliExpress stainless NC
+solenoid, "2W series", ½\" (DN15), **DC24V, NBR seal**, about €25.59.
+**Female G½ both ends.** Viton rejected: it only pays off with hot water,
+oils or chlorine, and Dutch tap water is cold and normally
+unchlorinated. Neither seal is drinking water certified on this
+listing, so the extra €3 bought nothing.
 
-Directly after the motorised valve, before the lid inlet. Wired **in
+Directly after the motorised valve, before the lid inlet, **in a
+horizontal pipe run with the coil upright** (its manual, 28 Oct; see
+`PLUMBING.md`). Wired **in
 parallel with the valve's open winding**: its two wires land in J9 OPEN
-and J9 COM with twin ferrules, entering through the spare right-wall
+and J9 COM with twin ferrules, sharing the valve's cable and the J9
 gland. No PCB change.
 
 **How it behaves with that wiring.** The firmware holds both relays on
@@ -363,8 +340,6 @@ and the ball valve closes dry behind it**. Overshoot falls from about
 - Water between the two valves is trapped at whatever pressure remains;
   harmless.
 - The flow sensor stays upstream of both and pressurised, unchanged.
-- The plumbing slot (straight G½ or union after the valve) and the
-  spare gland are already reserved.
 
 **Accepted trade-off:** with two valves in series, the leak check only
 sees a leak when **both** pass. A passing ball valve is hidden by a good
@@ -372,62 +347,101 @@ solenoid and vice versa. Once a year, lift the solenoid's ferrule from
 J9 and run a fill: the leak check then tests the ball valve alone, which
 is the one holding pressure at rest. Refit afterwards.
 
-**On arrival:**
+**Measured and found, 25 Oct:**
+
+| Item | Result |
+|---|---|
+| Coil resistance | **34 Ω** → ≈0.7 A, ≈17 W at 24 V. Over the 0.45 A threshold, so **F3 is the 1.1 A part** |
+| Operating pressure | Label: **from 0 MPa** → direct acting, fine at 2 L/min behind the restrictor |
+| DIN plug | **Built-in LED**, polarity sensitive. **+ found 28 Oct:** right terminal of the insert as wired, to J9 OPEN; left to J9 COM (`ASSEMBLY.md`) |
+| Orientation | **Horizontal pipe run, coil upright** (its manual, 28 Oct). No strainer: flush the run instead (`PLUMBING.md`) |
+
+**Arrival checks, still to do:**
 
 | Check | Why |
 |---|---|
 | Scratch test inside a port | Plated brass shows yellow; it goes back |
-| **Coil current at 24 V** | Wattage was never stated. **Over 0.45 A (about 11 W), fit the spare F2 part (1.1 A hold, C142747, same 1812 package) in F3's place**, or F3 trips on every fill. Typical coils on this series are 10 to 20 W |
-| Clicks open on 24 V, shuts cleanly | Bench, before it goes near water |
-| Opens at low pressure | It runs behind a 2 L/min restrictor. The ½" size in this series is normally direct acting; the 1" photo on the listing is the pilot type. If it chatters or half-opens on the bench line, it is the wrong type |
+| Clicks open on 24 V, shuts cleanly | **Done on the board 28 Oct.** Repeat coil upright once mounted |
 | Arrow with the flow | Diaphragm valves do not seal backwards |
 | Coil temperature after a long fill | DC coils run warm when held. A fill is a few minutes, fine |
-| Diode at its connector | D1 at J9 clamps the shared node, a second 1N4007 across the coil at its own plug covers the cable run. Band to the OPEN wire |
+| Diode at its connector | D1 at J9 clamps the shared node; a second 1N4007 across the coil inside its plug covers the cable run. Band to + (OPEN) |
 
-| Requirement | Why |
+| Requirement | Status |
 |---|---|
-| 24 V **DC** coil, normally closed | An AC coil on DC overheats. Many listings offer 24 V AC only |
-| **Direct acting, 0 bar minimum** | A pilot-operated valve chatters or half-opens at 2 L/min |
-| **8 W or less** | F3 holds 500 mA. Above that, fit the spare F2 part (1.1 A hold, same 1812 package) in F3's place |
-| G½, 304 stainless body, NBR or EPDM seal | Same rules as everything else wetted. Scratch test on arrival |
+| 24 V **DC** coil, normally closed | Yes, label |
+| **Direct acting, 0 bar minimum** | **Yes, 0 MPa on the label** |
+| Coil within F3 | 0.7 A on the 1.1 A F3 |
+| G½, 304 stainless body, NBR or EPDM seal | Scratch test pending |
 
 ---
 
-## Open once parts arrive
+## Open
 
 | Item | Status |
 |---|---|
-| **Order a third stainless M16 gland** | The lid now carries two probe glands (3 Oct) |
-| Swap the stainless body onto the 8 Nm motor | Check stem engagement, mounting screws, and the body's thread standard |
+| **Bring-up of board 1** | Flash, relay test, Modbus, flow sensor, J9. `ASSEMBLY.md` |
+| **Current at DC2 on the first wet fills** | F2 margin |
+| **Buy the plumbing fittings** | Sanivesk at Gamma, `PLUMBING.md` |
+| **Order a third stainless M16 gland** | The lid carries two probe glands (3 Oct) |
+| **Solenoid: scratch test, + pin, bench click, arrow** | Coil and pressure type done |
+| **Restrictor: scratch test, flow arrow** | Arrived 16 Oct |
+| Swap the stainless body onto the 8 Nm motor | Check stem engagement and mounting screws |
 | **Re-time the valve close** | Sets `safety_margin_cm`, `no_flow_grace_ms` and the valve-power hold in the config |
-| Float stem length | Measure the gap between lid underside and maximum water line, then pick 45 mm or 75 mm |
-| Restrictor thread | Confirm **BSP, not NPT** |
-| **Restrictor inlet end** | Decides the far end of union 2 |
 | **Measure the unrestricted flow rate** | Replaces the 7.5 L/min estimate. Free during the K-factor session |
+| **K factor in the final installed position** | The 90° restrictor sits right before the sensor |
 | Probe zero calibration | After final mounting. Two weighed 2 L additions |
 | Spare element hole blanking plug | Confirm it is in. An open hole passes unfiltered water straight through |
-| **Relay test, valve disconnected** | Both relays click on from their GPIOs, release cleanly, stay off through a reboot; lifting the float drops both |
-| DC2 barrel check | Plug in, meter on continuity: plug centre must beep to DC2's rear lug |
+| Board 2 | Two more C142747 needed |
+| **Enclosure reprint** | PETG, 2.0 mm walls and lid (4 Nov). `claude/ENCLOSURE.md` |
 
 ---
+
+## Changed 3 and 4 Nov 2026
+
+| Item | Change |
+|---|---|
+| **Enclosure** | Redesigned as a screwless snap fit box in OpenSCAD (`claude/BerkeyEnclosure.scad`), replacing the FreeCAD macro. 136.5 × 99 mm footprint kept. Inserts and screws dropped. Solenoid shares the J9 cable and gland; no right wall gland, no DC2 tube. Printed 4 Nov, good fit, felt a bit fragile: walls and lid 1.6 → 2.0 mm, height 27.7 |
+| **M3 heat-set inserts** | No longer used |
+
+## Changed 25 and 26 Oct 2026
+
+| Item | Change |
+|---|---|
+| **Board 1** | Assembled and power tested: 24 V after F1, F2, F3; 5.01 V; 3.28 V; nothing warm |
+| **F3** | **C142747 1.1 A** instead of C462518 500 mA. Solenoid coil 34 Ω. The C462518 pair are spares |
+| **F2** | Unchanged part, but now ≈0.9 A during a fill. Measure; 1.5 A hold if it runs hot |
+| **U3** | LM2596 soldered directly with M3 standoffs; the 4-pin socket is dropped |
+| **Solenoid** | Coil and pressure type closed. DIN plug LED found, polarity to identify |
+| **Enclosure** | Spare M12 hole now used for the solenoid; blanking plug not needed. Buck height to re-measure without the socket (superseded 30 Oct to 4 Nov) |
+| **Plumbing** | Sanivesk at Gamma first (20 Oct) |
+
+## Changed 16 Oct 2026
+
+| Item | Change |
+|---|---|
+| **PCB** | Rev G boards arrived. LCSC parts not yet |
+| **Restrictor** | Arrived. 90° body, female G½ both ends. Now first after the shutoff, forming the vertical turn, **before** the flow sensor (reverses 3 Oct; reasoning in `PLUMBING.md`) |
+| **Backup solenoid** | Arrived. Female G½ both ends. **Goes in with the first build, not version 2** |
+| **Plumbing** | Moved to `PLUMBING.md`. MLCP between every component, gasket seal everywhere, KIWA only. The flat-face unions of 3 Oct are dropped |
+| **Lid and float** | Lid arrived 10 Oct; 75 mm float chosen |
 
 ## Changed 9 Oct 2026
 
 | Item | Change |
 |---|---|
-| **Backup solenoid** | Ordered early: ½", DC24V, NBR, stainless. Still a version 2 part, fitted after the main build works |
+| **Backup solenoid** | Ordered: ½\", DC24V, NBR, stainless |
 | **Solenoid position** | Reviewed and kept directly after the ball valve |
-| **F3** | May become the 1.1 A part, depending on the solenoid's measured coil current |
+| **F3** | May become the 1.1 A part, depending on the solenoid's measured coil current (it did, 25 Oct) |
 
 ## Changed 3 Oct 2026
 
 | Item | Change |
 |---|---|
 | **Water path** | Flow sensor moved from after the valve to first after the shutoff. It stays full and pressurised; the firmware's flow-with-valve-closed check now means a passing valve |
-| **Plumbing** | Two flat-face unions specified by end type. The shutoff's gender no longer drives the restrictor's |
+| **Plumbing** | Two flat-face unions specified by end type (superseded 16 Oct) |
 | **Manual shutoff** | Received |
-| **Enclosure** | Spare M12 hole on the right wall, level with J9, plus a blanking plug. For the deferred backup solenoid |
-| **Backup solenoid design** | From "powered straight off the float contact" to "in parallel with the valve's open winding at J9". See Deferred |
+| **Enclosure** | Spare M12 hole on the right wall, level with J9. For the backup solenoid (superseded 30 Oct: shares the J9 gland) |
+| **Backup solenoid design** | From "powered straight off the float contact" to "in parallel with the valve's open winding at J9" |
 | **Upper chamber lid** | Three holes to four. The lower probe's cable crosses the upper chamber and leaves through its own lid gland. Stainless M16 tank glands 2 → 3, EPDM M16 washers 4 → 6 |
 | **Float switch** | Confirmed: one fitted, the other is a spare |
 
@@ -435,7 +449,7 @@ is the one holding pressure at rest. Refit afterwards.
 
 | Item | Change |
 |---|---|
-| **K1, K2, Q1, Q2, R11, R12, D3, D4** | Both relays and their MOSFET drivers on the board. The relay module becomes a breadboard spare |
+| **K1, K2, Q1, Q2, R11, R12, D3, D4** | Both relays and their MOSFET drivers on the board. The relay module becomes a spare |
 | **D1, D2, J9** | Valve flyback diodes and the valve terminal on the board |
 | **F3** | New PTC protecting the relay contacts and valve cable |
 | **F2** | Moved from an inline cable fuse onto the board (C142747). The PSU is a brick; the inline holder and the barrel-to-screw adapter are dropped |
@@ -443,7 +457,7 @@ is the one holding pressure at rest. Refit afterwards.
 | **J6, SB3, relay cable** | Removed |
 | **Board** | 100 × 80 → 130 × 80 mm |
 | **24 V distribution block, diode carrier, relay bay** | Dropped. DC2 is the only power entry, the board the only thing in the box |
-| **Enclosure** | Printed from the FreeCAD macro, 154 × 112 × 40 mm. All glands on the top wall. Probe glands M16 |
+| **Enclosure** | Printed from the FreeCAD macro, 154 × 112 × 40 mm. All glands on the top wall. Probe glands M16 (superseded 4 Nov, see above) |
 | **R6, R7, R10, SB2** (2 Oct) | Set by the flow sensor bench test: 10 kΩ, 20 kΩ, not fitted, 5 V |
 
 ## Changed in revision F
@@ -469,6 +483,8 @@ is the one holding pressure at rest. Refit afterwards.
 | 470 µF at 35 V | It sits on the 5 V rail. 16 V is smaller |
 | JLCPCB assembly for U2 | One SOIC-8 does not justify the setup fee |
 | IP65 ABS junction box, 5 × M12 glands | Replaced by the printed enclosure in G |
+| U3 socket | Buck soldered directly (25 Oct) |
+| Heat-set inserts and lid screws | Snap fit enclosure (3 Nov) |
 
 ## Corrected along the way
 
@@ -484,6 +500,9 @@ is the one holding pressure at rest. Refit afterwards.
 | GPIO names typed into the ESP32 symbols' pin number field | EasyEDA pairs pins and pads by number. Names go in the name field |
 | M12 glands for the probe cables | The probe lead measures 7 mm. M16 |
 | Flow sensor after the valve | Drains between fills and starts each fill dry. Moved first after the shutoff (3 Oct) |
-| "Restrictor upstream keeps the closed valve off full line pressure" | A restrictor only drops pressure while water flows. Its real benefit there is limiting flow through the valve while it travels |
+| "Restrictor upstream keeps the closed valve off full line pressure" | A restrictor only drops pressure while water flows |
+| "Restrictor must sit after the flow sensor" (3 Oct) | With the closed valve downstream the sensor stays full and pressurised either way. Restrictor now before it (16 Oct) |
 | "Backup solenoid powered straight off the float contact" | On rev G the float switches the 5 V coil supply, not 24 V, and an always-on coil would sit hot 24/7. In parallel with the valve's open winding instead (3 Oct) |
 | Lid with three holes | The lower probe's cable has to leave the upper chamber too. Four holes, two of them probe glands (3 Oct) |
+| "Bonfix has KIWA, so alu-knel is fine for drinking water" | The KIWA certificate covers Alu-pers only; alu-knel is not certified (16 Oct) |
+| F3 500 mA "wide margin" | True for the valve alone (0.03 A). The solenoid draws 0.7 A; F3 is 1.1 A (25 Oct) |

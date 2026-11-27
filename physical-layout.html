@@ -76,33 +76,38 @@
 <div class="wrap">
 
 <h1>Physical layout</h1>
-<p class="lede prose">Where each part actually sits — the water path, the Berkey chambers, and where the electronics live. Companion to BOM.md (what to buy) and NETLIST.md (how the carrier board is wired).</p>
+<p class="lede prose">Where each part actually sits — the water path, the Berkey chambers, and where the electronics live. Companion to BOM.md (what to buy), PLUMBING.md (pipe, threads and fittings), NETLIST.md (how the carrier board is wired) and ASSEMBLY.md (how it was built).</p>
 
 <ul class="status">
   <li>Big Berkey, 2 Black Berkey elements (3 planned)</li>
   <li>Batch-fill strategy — no continuous drip</li>
   <li>Stainless valve body — owned, interchangeable</li>
   <li><b>Valve travel 15 s</b> — label; 10 to 11 s on the bench</li>
-  <li><b>Flow sensor first after the shutoff</b>, stays full and primed</li>
+  <li><b>Restrictor (90°), then flow sensor</b>, both ahead of the valve</li>
+  <li>Flow sensor stays full and pressurised behind the closed valve</li>
+  <li>MLCP pipe between every part, EPDM gasket at every joint</li>
+  <li>All component threads G½</li>
   <li>Manual shutoff — received</li>
-  <li>Electronics — one rev G board, printed box</li>
+  <li>Restrictor — arrived 16 Oct</li>
+  <li>Electronics — rev G board 1 <b>assembled and power tested 26 Oct</b>, printed box</li>
+  <li>Backup solenoid — coil 34 Ω, direct acting, in the first build</li>
   <li>Lower probe route — 18 mm hole in upper chamber base</li>
   <li>M16 × 1.5 stainless gland, 7 mm probe lead</li>
-  <li>Upper chamber — replacement stainless lid, <b>4 holes</b></li>
+  <li>Upper chamber — replacement stainless lid (arrived 10 Oct), <b>4 holes</b></li>
   <li>Upper probe hangs from the lid gland</li>
-  <li>One float switch in the lid — hardware interlock</li>
+  <li>One float switch in the lid, 75 mm stem — hardware interlock</li>
+  <li class="open">Fittings — Sanivesk at Gamma, not bought</li>
   <li class="open">Unrestricted flow rate — estimated, not measured</li>
-  <li class="open">Restrictor inlet end — check on the real part</li>
-  <li class="open">Float stem length — 45 mm or 75 mm, one fitted</li>
+  <li class="open">K factor — calibrate installed, elbow sits before the sensor</li>
   <li class="open">Lid steel grade — 201 vs 304, accepted unknown</li>
   <li class="open">Spare hole count — depends on 2 vs 3 elements</li>
-  <li class="open">Backup solenoid — bought 9 Oct, fitted in v2, gland hole ready</li>
+  <li class="open">Solenoid — scratch test, flow arrow, DIN plug + pin pending</li>
 </ul>
 
 <div class="figure">
 <svg viewBox="0 0 900 900" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Physical layout cross-section of the water filter controller</title>
-<desc>A water supply line runs down through a manual shutoff, the flow sensor, an adjustable restrictor and the electric ball valve, then discharges through a drilled inlet hole in the upper chamber's lid, ending above the maximum water line so an air gap is preserved. The flow sensor sits first so it stays full of water at mains pressure between fills. A deferred backup solenoid valve would sit directly after the main valve, wired in parallel with the valve's open winding, so it opens and closes with every fill and drops out when the float trips. The upper chamber is closed by a stainless lid drilled with four holes: two glands passing the upper and lower probe cables, a deliberately loose inlet hole that also vents displaced air, and a threaded hole carrying the single float switch. The upper probe hangs from the lid gland. Water drips passively through the Black Berkey elements, labelled B1 to B3 with the third one planned, into the lower chamber below, which holds the lower level probe whose cable rises through a sealed gland in an 18 mm spare element hole in the upper chamber's base, crosses the upper chamber and leaves through the lid, and has a spigot near its base for dispensing. A single printed electronics box sits off to the side on a shelf above the tank. It holds only the revision G carrier board, with the ESP32, transceiver, buck module, both relays and all fuses and diodes on it, and cables run from it down to the valve, flow sensor, float switch and both probes.</desc>
+<desc>The water supply arrives horizontally through a manual shutoff into an adjustable flow restrictor with a 90 degree body, which turns the line downward. Below it sit the flow sensor and the electric ball valve, then the line discharges through a drilled inlet hole in the upper chamber's lid, ending above the maximum water line so an air gap is preserved. Every component is joined to the next by a short length of multilayer pipe with a gasket sealed fitting at each end. The flow sensor stays full of water at mains pressure behind the closed valve between fills. A backup solenoid valve sits inline directly after the main valve, wired in parallel with the valve's open winding, so it opens and closes with every fill and drops out when the float trips. The upper chamber is closed by a stainless lid drilled with four holes: two glands passing the upper and lower probe cables, a deliberately loose inlet hole that also vents displaced air, and a threaded hole carrying the single float switch. The upper probe hangs from the lid gland. Water drips passively through the Black Berkey elements, labelled B1 to B3 with the third one planned, into the lower chamber below, which holds the lower level probe whose cable rises through a sealed gland in an 18 mm spare element hole in the upper chamber's base, crosses the upper chamber and leaves through the lid, and has a spigot near its base for dispensing. A single printed electronics box sits off to the side on a shelf above the tank. It holds only the revision G carrier board, with the ESP32, transceiver, buck module, both relays and all fuses and diodes on it, and cables run from it down to the valve, solenoid, flow sensor, float switch and both probes.</desc>
 
 <defs>
   <marker id="flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -110,48 +115,47 @@
   </marker>
 </defs>
 
-<!-- Water supply line -->
-<text x="40" y="30" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#5C6E77">Water supply (mains)</text>
-<line x1="80" y1="40" x2="80" y2="90" stroke="#3E8FB0" stroke-width="3"/>
+<!-- Water supply line, horizontal -->
+<text x="10" y="24" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#5C6E77">Water supply (mains, 16 × 2 MLCP)</text>
+<line x1="10" y1="62" x2="22" y2="62" stroke="#3E8FB0" stroke-width="3"/>
 
-<!-- Manual shutoff -->
-<rect x="55" y="90" width="50" height="30" rx="3" fill="#FBFCFC" stroke="#5C6E77" stroke-width="1"/>
-<text x="130" y="110" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#16272F">Manual shutoff — male/male</text>
-<line x1="80" y1="120" x2="80" y2="150" stroke="#3E8FB0" stroke-width="3"/>
+<!-- Manual shutoff, horizontal -->
+<text x="10" y="44" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#5C6E77">Shutoff</text>
+<rect x="22" y="50" width="34" height="24" rx="3" fill="#FBFCFC" stroke="#5C6E77" stroke-width="1"/>
+<line x1="56" y1="62" x2="66" y2="62" stroke="#3E8FB0" stroke-width="3"/>
 
-<!-- Flow sensor, first after the shutoff -->
+<!-- Restrictor, 90 degree body: in from the left, out downward -->
+<path d="M66 50 H94 V92 H66 Z" fill="#FBFCFC" stroke="#A9700F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M70 62 H80 V86" fill="none" stroke="#3E8FB0" stroke-width="1.5"/>
+<text x="130" y="60" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#16272F">Shutoff (male/male) → restrictor, 90° body, female G½</text>
+<text x="130" y="76" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5C6E77">makes the vertical turn · set to 2 L/min · screw reachable</text>
+<line x1="80" y1="92" x2="80" y2="150" stroke="#3E8FB0" stroke-width="3"/>
+<text x="130" y="122" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#5C6E77" font-style="italic">MLCP pipe between every part, EPDM gasket at each joint</text>
+
+<!-- Flow sensor, directly after the restrictor -->
 <rect x="45" y="150" width="70" height="36" rx="4" fill="#F2F7F9" stroke="#2A6E8F" stroke-width="1.5"/>
 <text x="80" y="172" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="500" fill="#16272F">Flow</text>
-<text x="130" y="163" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#16272F">Flow sensor — YF-B1-S stainless, G½</text>
-<text x="130" y="179" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#2A6E8F">always full, at mains pressure, never drains</text>
-<line x1="80" y1="186" x2="80" y2="216" stroke="#3E8FB0" stroke-width="3"/>
-
-<!-- Restrictor -->
-<rect x="55" y="216" width="50" height="26" rx="3" fill="#FBFCFC" stroke="#A9700F" stroke-width="1"/>
-<text x="130" y="229" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#16272F">Adjustable restrictor — male/female</text>
-<text x="130" y="245" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5C6E77">set to 2 L/min by the flow meter</text>
-<line x1="80" y1="242" x2="80" y2="272" stroke="#3E8FB0" stroke-width="3"/>
+<text x="130" y="163" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#16272F">Flow sensor — YF-B1-S stainless, male G½</text>
+<text x="130" y="179" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#2A6E8F">full and pressurised behind the closed valve</text>
+<line x1="80" y1="186" x2="80" y2="272" stroke="#3E8FB0" stroke-width="3"/>
 
 <!-- Valve -->
 <rect x="45" y="272" width="70" height="40" rx="4" fill="#FBF6EC" stroke="#A9700F" stroke-width="1.5"/>
 <text x="80" y="296" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="500" fill="#16272F">Valve</text>
-<text x="130" y="290" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#16272F">Stainless body, 8 Nm actuator, fails closed</text>
+<text x="130" y="290" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#16272F">Stainless body, female G½, 8 Nm, fails closed</text>
 <text x="130" y="306" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#A9700F">15 s travel — see note 1</text>
 
-<!-- Deferred backup solenoid, directly after the main valve -->
-<line x1="115" y1="292" x2="182" y2="292" stroke="#5C6E77" stroke-width="1.5" stroke-dasharray="4,3"/>
-<line x1="182" y1="292" x2="182" y2="318" stroke="#5C6E77" stroke-width="1.5" stroke-dasharray="4,3"/>
-<rect x="150" y="318" width="65" height="40" rx="4" fill="none" stroke="#5C6E77" stroke-width="1.5" stroke-dasharray="4,3"/>
-<text x="182" y="334" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#5C6E77">Backup</text>
-<text x="182" y="348" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#5C6E77">solenoid</text>
-<text x="230" y="332" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5C6E77">(deferred) right after the valve, on J9</text>
-<text x="230" y="348" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5C6E77">OPEN/COM, shuts in under a second</text>
-
-<line x1="80" y1="312" x2="80" y2="345" stroke="#3E8FB0" stroke-width="3" marker-end="url(#flow)"/>
+<!-- Backup solenoid, first build, inline directly after the main valve -->
+<line x1="80" y1="312" x2="80" y2="320" stroke="#3E8FB0" stroke-width="3"/>
+<rect x="52" y="320" width="56" height="28" rx="4" fill="#FBFCFC" stroke="#5C6E77" stroke-width="1.5"/>
+<text x="80" y="338" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="500" fill="#16272F">Solenoid</text>
+<text x="130" y="332" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#16272F">Backup solenoid — NC, 24 V DC, female G½</text>
+<text x="130" y="348" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#A9700F">horizontal pipe, coil up · parallel to OPEN on J9</text>
+<line x1="80" y1="348" x2="80" y2="364" stroke="#3E8FB0" stroke-width="3" marker-end="url(#flow)"/>
 
 <!-- open air discharge -->
-<text x="95" y="372" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5C6E77" font-style="italic">air gap above max level — hole stays loose</text>
-<line x1="80" y1="345" x2="80" y2="380" stroke="#3E8FB0" stroke-width="2" stroke-dasharray="4,4"/>
+<text x="95" y="374" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5C6E77" font-style="italic">air gap above max level — hole stays loose</text>
+<line x1="80" y1="364" x2="80" y2="380" stroke="#3E8FB0" stroke-width="2" stroke-dasharray="4,4"/>
 
 <!-- Upper chamber -->
 <rect x="220" y="380" width="360" height="220" rx="8" fill="#F7FBFC" stroke="#16272F" stroke-width="2"/>
@@ -177,7 +181,7 @@
 <line x1="555" y1="372" x2="555" y2="425" stroke="#B23A34" stroke-width="2"/>
 <rect x="543" y="425" width="24" height="14" rx="3" fill="#FBFCFC" stroke="#B23A34" stroke-width="1.5"/>
 <text x="537" y="436" text-anchor="end" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#B23A34" font-weight="500">Float switch</text>
-<text x="537" y="452" text-anchor="end" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#16272F">NC interlock</text>
+<text x="537" y="452" text-anchor="end" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#16272F">NC interlock, 75 mm</text>
 
 <!-- passive drip arrows -->
 <line x1="273" y1="562" x2="273" y2="600" stroke="#3E8FB0" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#flow)"/>
@@ -216,7 +220,7 @@
 <text x="790" y="224" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#AFC0C7">D1–D4 diodes, F1–F3 fuses</text>
 <text x="790" y="250" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#E8A33D">dry &amp; elevated —</text>
 <text x="790" y="266" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#E8A33D">above max water line</text>
-<text x="790" y="290" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#AFC0C7">glands top wall, spare on right</text>
+<text x="790" y="290" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#AFC0C7">glands top wall, solenoid right</text>
 
 <!-- cable runs from box -->
 <path d="M700 150 H640 V168 H600" stroke="#5C6E77" stroke-width="1.2" fill="none" stroke-dasharray="3,3"/>
@@ -224,37 +228,38 @@
 <path d="M700 210 H680 V730 H433" stroke="#5C6E77" stroke-width="1.2" fill="none" stroke-dasharray="3,3"/>
 <path d="M700 230 H690 V432 H567" stroke="#B23A34" stroke-width="1.2" fill="none" stroke-dasharray="3,3"/>
 <path d="M700 290 H640 V266 H115 V272" stroke="#A9700F" stroke-width="1.2" fill="none" stroke-dasharray="3,3"/>
+<path d="M700 300 H620 V334 H108" stroke="#A9700F" stroke-width="1.2" fill="none" stroke-dasharray="3,3"/>
 
 </svg>
 </div>
-<p class="caption">Solid lines = pipe runs. Dashed grey = signal cables to the electronics box. Dashed red = the float switch's interlock cable. Dashed amber = switched valve wiring from the relays on the board (J9). Dashed teal = passive gravity drip. Dashed outline = deferred or planned component (B3, the third Black Berkey element; the backup solenoid). Cable routes are schematic: in the real box every field cable leaves through the top wall, and a future solenoid cable through the spare hole on the right wall.</p>
+<p class="caption">Solid lines = pipe runs (16 × 2 MLCP between every component, gasket joint at each end). Dashed grey = signal cables to the electronics box. Dashed red = the float switch's interlock cable. Dashed amber = switched valve and solenoid wiring from the relays on the board (J9). Dashed teal = passive gravity drip. Dashed outline = planned (B3, the third Black Berkey element). The drawing shows the run vertical for clarity; in reality the backup solenoid sits in a short horizontal stretch, coil up. Cable routes are schematic: in the real box every field cable leaves through the top wall, and the solenoid cable through the gland on the right wall.</p>
 
 <h2>The water path, top to bottom</h2>
 <div class="grid">
   <div class="stop">
     <span class="num">1</span>
     <h3>Manual shutoff</h3>
-    <p>A normal ball valve you can close by hand if anything needs to come apart. Received. <b>Male/male.</b> The flow sensor seals on flat faces, so it joins the shutoff through a <b>G½ flat-face union</b>: swivel nut and flat washer on the sensor side, female thread on the shutoff side.</p>
+    <p>A normal ball valve you can close by hand if anything needs to come apart. Received. <b>Male G½ both ends.</b> Runs horizontally; its outlet feeds the restrictor through a short MLCP pipe with a female, gasket sealed fitting on the shutoff side.</p>
   </div>
   <div class="stop">
     <span class="num">2</span>
-    <h3>Flow sensor</h3>
-    <p>YF-B1-S, stainless, G½. <b>First after the shutoff</b>, so it stays full of water at mains pressure between fills and reads from the first second of a fill. Downstream of the valve it would drain after every fill and start each one with air in the turbine, under-counting until it flooded. Arrow pointing downstream, axis horizontal, a short straight run before it. No PTFE tape on its flat faces.</p>
+    <h3>Adjustable restrictor</h3>
+    <p><b>Arrived 16 Oct. 90° body, female G½ both ends.</b> It makes the turn from horizontal to vertical. Tuned once by hand to 2 L/min; <b>keep its adjustment screw reachable</b> once mounted. Upstream of the valve it limits the flow through the ball valve while it spends 10 to 15 s partly open, which spares the seat. See "Restricting the flow" below.</p>
   </div>
   <div class="stop">
     <span class="num">3</span>
-    <h3>Adjustable restrictor</h3>
-    <p><b>Male/female</b>, joined to the sensor's outlet by a second flat-face union. Tuned once by hand to 2 L/min. Must stay <b>downstream of the sensor</b>: pressure collapses past a restrictor, which is the condition the sensor dislikes. Upstream of the valve it limits the flow through the ball valve while it spends 10 to 15 s partly open, which spares the seat. See "Restricting the flow" below.</p>
+    <h3>Flow sensor</h3>
+    <p>YF-B1-S, stainless, <b>male G½ both ends</b>, flat faces. Directly after the restrictor and <b>ahead of the valve</b>, so it stays full at static mains pressure between fills and reads from the first second of a fill. Arrow pointing downstream. The elbow sits right in front of the turbine, so <b>calibrate the K factor installed</b>; a short straight piece between them helps if easy.</p>
   </div>
   <div class="stop">
     <span class="num">4</span>
     <h3>Electric valve</h3>
-    <p>Stainless body with the 8 Nm 24 V actuator, wired to fail closed. <b>15 s travel</b> on the label, 10 to 11 s on the bench. The body is interchangeable between the two motors on hand, so this closes with a screwdriver rather than a purchase. When closed it holds full mains pressure regardless of the restrictor: a restrictor only drops pressure while water flows. <b>Leave a straight G½ section or a union directly after it</b> for the future solenoid.</p>
+    <p>Stainless body, <b>female G½ both ends</b>, with the 8 Nm 24 V actuator, wired to fail closed. <b>15 s travel</b> on the label, 10 to 11 s on the bench. The body is interchangeable between the two motors on hand. When closed it holds full mains pressure regardless of the restrictor: a restrictor only drops pressure while water flows.</p>
   </div>
-  <div class="stop" style="opacity:0.6;border-style:dashed">
+  <div class="stop">
     <span class="num">4b</span>
-    <h3>Backup solenoid <span style="font-weight:400;color:var(--ink-soft)">(bought 9 Oct, fitted in v2)</span></h3>
-    <p>Directly after the main valve, position reviewed and kept 9 Oct: at rest the ball valve holds mains pressure and the solenoid sees none. Stainless, ½", 24 V DC, normally closed, NBR. Measure its coil current on arrival: over 0.45 A, F3 becomes the 1.1 A part. Wired in parallel with the valve's open winding at J9 OPEN and COM, through the spare right-wall gland, so it opens and closes with every fill and shuts in under a second. A float trip drops both relays, so it closes without the ESP32. No PCB change. Spec in BOM.md.</p>
+    <h3>Backup solenoid <span style="font-weight:400;color:var(--ink-soft)">(first build)</span></h3>
+    <p><b>Must sit in a horizontal pipe run with the coil upright</b> (its manual, 28 Oct), so the pipe bends to horizontal after the ball valve and down again to the lid. Directly after the main valve, position reviewed and kept 9 Oct: at rest the ball valve holds mains pressure and the solenoid sees none. Stainless, ½", 24 V DC, normally closed, NBR, <b>female G½ both ends</b>. <b>Direct acting</b> (0 MPa minimum on the label), so it opens fine behind the restrictor. Coil <b>34 Ω, about 0.7 A</b>, which made F3 the 1.1 A part. Its DIN plug has a built-in LED, so + must be identified before wiring. Still to check: scratch test, flow arrow. Wired in parallel with the valve's open winding at J9 OPEN and COM, through the right-wall gland. A float trip drops both relays, so it closes without the ESP32. No PCB change. Spec in BOM.md.</p>
   </div>
   <div class="stop">
     <span class="num">5</span>
@@ -274,9 +279,18 @@
 </div>
 
 <div class="note prose">
-  <p><b>Why the flow sensor moved to the front.</b> Bench testing showed the sensor needs pressure behind it to read. In a single series line the flow through it is the same on either side of the valve; what differs is what happens between fills. After the valve, the short run drains into the Berkey and the open outlet gives almost no back pressure, so the turbine starts every fill dry. Before the valve, it never empties.</p>
-  <p><b>The trade-off, accepted.</b> The sensor now carries mains pressure around the clock, outside the motorised valve's protection. It is built for line pressure; the manual shutoff in front covers maintenance; and it strengthens the case for the deferred floor leak sensor.</p>
+  <p><b>Why the flow sensor sits ahead of the valve.</b> Bench testing showed the sensor needs pressure behind it to read. In a single series line the flow through it is the same on either side of the valve; what differs is what happens between fills. After the valve, the short run drains into the Berkey and the open outlet gives almost no back pressure, so the turbine starts every fill dry. Before the valve, it never empties.</p>
+  <p><b>Restrictor ahead of the sensor (16 Oct, reverses 3 Oct).</b> The 90° restrictor body naturally makes the turn after the shutoff, so it now comes first. With the closed ball valve downstream, nothing flows between fills, so there is no pressure drop across the restrictor and the sensor still sits full at static mains pressure. During a fill it sees reduced pressure but stays full. Confirm in the K factor session that pulses start promptly when a fill begins.</p>
+  <p><b>The trade-off, accepted.</b> The sensor carries mains pressure around the clock, outside the motorised valve's protection. It is built for line pressure; the manual shutoff in front covers maintenance; and it strengthens the case for the deferred floor leak sensor.</p>
   <p><b>A useful side effect.</b> Once the valve has finished closing, any pulses mean the valve is passing, since the sensor is always wet and ready to turn. The firmware's leak check uses exactly that, and skips the valve's closing travel so a normal stop does not trip it.</p>
+</div>
+
+<h2>Joints and fittings</h2>
+<p class="prose"><b>Pipe between every component</b>, 16 × 2 MLCP, no component screwed straight into the next. Every component thread is <b>G½, parallel</b>, which seals on a <b>flat EPDM gasket</b>, not on the thread. So: a female, gasket sealed fitting onto each male end (shutoff outlet, flow sensor), and a parallel male fitting with a flat shoulder, or a collared stainless nipple, into each female port (restrictor, valve, solenoid). That makes <b>3 female and 6 male</b> fittings for the run.</p>
+<p class="prose"><b>Only KIWA certified fittings</b>, with the mark on the fitting itself or on the manufacturer's page for that exact product. They are brass, which is accepted here because the certification covers drinking water; uncertified brass is not. First choice since 20 Oct is Sanivesk from Gamma; the shortlist, the in-store checklist and the rejected options are in <code>PLUMBING.md</code>.</p>
+
+<div class="note prose">
+  <p><b>Pressure test the run</b> before anything electrical goes near it. Every gasket joint dry at mains pressure, with the valve closed and then open into a bucket.</p>
 </div>
 
 <h2>Mounting the probes</h2>
@@ -289,8 +303,9 @@ reading. Laid sideways the diaphragm also faces into the flow, where air bubbles
 to it. Resting it on the floor is no better: debris collects underneath and the zero
 moves whenever the probe settles.</p>
 <p class="prose">The horizontal-mounting rule that exists on this project belongs to the
-<b>flow sensor</b>, not the probes. Turbine meters need their axis horizontal with a
-straight run ahead of them or the rotor loads unevenly and undercounts at low flow.</p>
+<b>flow sensor</b>, not the probes. Turbine meters prefer a straight run ahead of them or
+the rotor loads unevenly and undercounts at low flow; here the elbow is accepted and
+calibrated out.</p>
 
 <div class="note prose">
   <p><b>The vent capillary.</b> A thin air tube runs inside the probe's cable jacket,
@@ -360,7 +375,8 @@ the sealing, not the O-ring.</p>
 
 <h3 style="margin:36px 0 8px">The upper chamber lid</h3>
 <p class="prose">The upper chamber is closed by a <b>replacement stainless lid</b> — a
-22 cm raised pot cover, drilled with <b>four</b> holes: both probe cables, the water inlet
+22 cm raised pot cover, <b>arrived 10 Oct</b>, a perfect fit and slightly higher than the
+original — drilled with <b>four</b> holes: both probe cables, the water inlet
 and the float switch. It replaces the original lid rather than modifying it. Drill all
 four in one setup.</p>
 
@@ -388,7 +404,7 @@ four in one setup.</p>
     and the chamber burps water back out through whatever gap is left</td>
   </tr>
   <tr>
-    <td>Float switch (one)</td>
+    <td>Float switch (one, 75 mm stem)</td>
     <td>10.5 mm</td>
     <td>M10 × 1.5 thread, EPDM washer either side — the <b>1.5 mm</b> washers, not the
     3 mm. The float has its own O-ring and thread engagement is short</td>
@@ -401,7 +417,8 @@ four in one setup.</p>
   has <em>no calibration</em>. It trips in a band centimetres wide, so a few millimetres
   of lid variation is irrelevant. The probe's whole accuracy is its diaphragm height.</p>
   <p>Mount the float <b>below the maximum fill line and above the normal fill
-  target</b>. If it trips during an ordinary fill, the target is too high. Its 350 mm
+  target</b>. If it trips during an ordinary fill, the target is too high. The
+  <b>75 mm stem</b> was chosen to suit the new, slightly higher lid. Its 350 mm
   cable needs an extension — solder and heatshrink, joint sited <b>above</b> the lid,
   never inside the chamber.</p>
 </div>
@@ -465,11 +482,12 @@ tapers to the cable entry, and the diaphragm sits on the underside of that head 
 on the body.</p>
 
 <h3 style="margin:36px 0 8px">Materials</h3>
-<p class="prose">Everything wetted or sitting permanently in a chamber: 304 or 316
-stainless, silicone, or EPDM. Not galvanised, not zinc-plated, not aluminium, not
-brass. Same reasoning already applied to the valve — a gland is cheap enough that there
-is no reason to compromise. The probe body itself is stainless, so it raises no question
-of its own.</p>
+<p class="prose">Everything sitting permanently in a chamber: 304 or 316 stainless,
+silicone, or EPDM. Not galvanised, not zinc-plated, not aluminium, not brass. The inline
+components (valve body, flow sensor, solenoid, restrictor) are stainless and get a
+scratch test on arrival, since nickel-plated brass is often sold as stainless. The pipe
+fittings between them are brass, accepted <b>only</b> with a KIWA drinking water
+certification (see "Joints and fittings").</p>
 
 <h3 style="margin:36px 0 8px">Calibrate after mounting, not before</h3>
 <p class="prose">Once the probe is finally fixed, add a weighed 2 L, note the reading,
@@ -483,8 +501,9 @@ on the bench without water pressure. Earlier revisions of this document assumed 
 and every overshoot figure in them is wrong by a factor of three. From the moment the
 firmware decides to stop, water keeps arriving for the whole of that travel — and since
 fill volume is bounded by the lower chamber's headroom, that overshoot comes straight out
-of the safety margin. The table uses the label's 15 s, the worse case. A backup solenoid,
-if fitted, would cut it to a few millilitres.</p>
+of the safety margin. The table uses the label's 15 s, the worse case. The backup
+solenoid cuts it to a few millilitres; the table is what remains if the solenoid fails
+open.</p>
 
 <table>
   <tr><th>Fill rate</th><th>Overshoot during the 15 s close</th><th>Time to fill 7.6 L</th><th>Probe readings per fill at 10 s interval</th></tr>
@@ -508,28 +527,29 @@ the control loop to act on. <code>safety_margin_cm</code> is set to 3.5.</p>
 </div>
 
 <h3 style="margin:36px 0 8px">The part</h3>
-<p class="prose">An <b>adjustable restrictor, male/female</b>, is on order. It sits between
-the flow sensor and the valve. The flat-face union on the sensor's outlet takes its far end
-from the restrictor: <b>male</b> if the restrictor's female end is its inlet, female if the
-male end is. Check the restrictor's flow arrow on the real part before buying that union.
-Brass is not acceptable here — this sits upstream of drinking water with nothing between
-it and the filter inlet, exactly the position brass was rejected for on the ball valve.</p>
-<p class="prose">Take <b>1/2"</b> to match the DN15 valve and the YF-B1-S's G½, not a
-smaller body. The needle does the restricting; body size only decides what it threads
-into, and a 1/4" body means two reducers and two more joints that can weep.</p>
+<p class="prose">An <b>adjustable restrictor with a 90° body, female G½ both ends</b>,
+<b>arrived 16 Oct</b>. The elbow was not expected, but it suits the run: it takes the place
+of the bend after the shutoff, ahead of the flow sensor. Brass is not acceptable here —
+this sits upstream of drinking water with nothing between it and the filter inlet,
+exactly the position brass was rejected for on the ball valve.</p>
+<p class="prose">½" matches the DN15 valve and the YF-B1-S's G½. The needle does the
+restricting; body size only decides what it threads into.</p>
 
 <table>
   <tr><th>Check</th><th>Why</th></tr>
-  <tr><td>Thread standard — BSP, not NPT</td><td>Listings often say BSP and ship NPT. Tapered against parallel weeps</td></tr>
-  <tr><td>Which end is the inlet</td><td>Decides the far end of the second flat-face union</td></tr>
+  <tr><td>Thread G½, parallel</td><td>Confirmed. Seals on a flat gasket against the fitting's shoulder, not on the thread</td></tr>
+  <tr><td>Scratch test inside a port</td><td>Plated brass shows yellow; it goes back</td></tr>
+  <tr><td>Flow arrow</td><td>In from the shutoff, out downward to the sensor</td></tr>
   <tr><td>Seat and packing material</td><td>PTFE or nylon is fine in drinking water. Generic rubber is less ideal, though a small wetted area sitting upstream of the elements — lid-grade concern, not brass-grade</td></tr>
+  <tr><td>Adjustment screw reachable</td><td>Decide its orientation before cutting pipe</td></tr>
 </table>
 
 <h3 style="margin:36px 0 8px">Setting it</h3>
 <p class="prose">Install, open the supply, watch litres per minute in Home Assistant, turn
 the handle until the rate is right. The flow sensor makes this a two-minute job instead of
 guesswork, and the same run doubles as the K-factor calibration against a kitchen
-scale.</p>
+scale. Do it with <b>everything in its final position</b>: the elbow directly in front of
+the turbine shifts the reading slightly, and calibration takes that out.</p>
 <p class="prose"><b>Calibrate the K-factor at the rate you will run, not at full bore.</b>
 The YF-B1-S's ±3 % band runs from 2 to 6 L/min, so 2 L/min sits right on its lower edge,
 where turbine meters get least linear. If the three calibration runs scatter more than a
@@ -557,42 +577,61 @@ feedback, whose speed varies with supply voltage and water torque, would also dr
 
 <h2>Where the electronics sit</h2>
 <p class="prose">Above the tank, on a shelf or bracket, never below it. Cables run down to
-the valve, flow sensor, float switch and both probes; nothing electrical sits anywhere
-water could reach it even in a worst-case overflow. A short drip loop in each cable — a
-low point before it reaches the box — is cheap insurance: any water that tracks down the
-cable drips off at the low point instead of running into the enclosure.</p>
-<p class="prose"><b>One board, nothing else in the box (revision G).</b> The carrier board
-carries the ESP32, the THVD1406 transceiver, the buck module, both relays with their MOSFET
-drivers, all four flyback diodes and the three PTC fuses. There is no relay module, diode
-carrier or distribution block any more, and no junction anywhere but on the board. The
-flyback diodes satisfy the "at the relay's own terminals" rule by sitting next to K1, K2
-and J9.</p>
+the valve, solenoid, flow sensor, float switch and both probes; nothing electrical sits
+anywhere water could reach it even in a worst-case overflow. A short drip loop in each
+cable — a low point before it reaches the box — is cheap insurance: any water that tracks
+down the cable drips off at the low point instead of running into the enclosure.</p>
+<p class="prose"><b>One board, nothing else in the box (revision G, board 1 assembled and
+power tested 26 Oct).</b> The carrier board carries the ESP32, the THVD1406 transceiver,
+the buck module (soldered directly on standoffs), both relays with their MOSFET drivers,
+all four flyback diodes and the three PTC fuses. There is no relay module, diode carrier
+or distribution block any more, and no junction anywhere but on the board. The flyback
+diodes satisfy the "at the relay's own terminals" rule by sitting next to K1, K2 and J9;
+the solenoid gets one more inside its own plug.</p>
 <table>
   <tr><th>Item</th><th>Detail</th></tr>
-  <tr><td><b>Enclosure</b></td><td>Printed from <code>claude/BerkeyEnclosure.FCMacro</code>, 154 × 112 × 40 mm plus a 3 mm lid. PETG or ASA. Four mounting ears</td></tr>
+  <tr><td><b>Enclosure</b></td><td>Printed from <code>claude/BerkeyEnclosure.FCMacro</code>, 154 × 112 × 40 mm plus a 3 mm lid. PETG or ASA. Four mounting ears. Re-measure the buck's height now that it is soldered without a socket</td></tr>
   <tr><td><b>Top wall</b></td><td>J2 and J3 probes on M16 glands; J4 flow, J5 float and J9 valve on M12 glands. Metric thread, not PG</td></tr>
-  <tr><td><b>Right wall</b></td><td>DC2 barrel jack behind a printed plug tube, the only power entry. Costs the box its seal, accepted: splash resistant, above the tanks, dry room. Plus <b>one spare M12 hole level with J9</b>, blanking plug fitted, for the future solenoid cable. It is here because the top wall has no room left</td></tr>
-  <tr><td><b>Valve lead</b></td><td>Measure its OD. Over 6 mm it needs an M16 gland and a changed hole in the macro</td></tr>
+  <tr><td><b>Right wall</b></td><td>DC2 barrel jack behind a printed plug tube, the only power entry. Costs the box its seal, accepted: splash resistant, above the tanks, dry room. Plus <b>one M12 gland level with J9</b> for the solenoid cable. It is here because the top wall has no room left</td></tr>
+  <tr><td><b>Valve and solenoid leads</b></td><td>Measure their OD. Over 6 mm a lead needs an M16 gland and a changed hole in the macro</td></tr>
 </table>
 
 <h2>Notes</h2>
 <table>
-  <tr><td>1</td><td>De-energised relay state drives the valve's close wire. That is a property of the wiring, not the firmware. Getting <code>NO</code>/<code>NC</code> backwards passes every test you can run and leaves the valve open on every failure.</td></tr>
+  <tr><td>1</td><td>De-energised relay state drives the valve's close wire. That is a property of the wiring, not the firmware. Getting <code>NO</code>/<code>NC</code> backwards passes every test you can run and leaves the valve open on every failure. Checked on board 1 (26 Oct): at rest the fused 24 V reaches J9 CLOSE only.</td></tr>
   <tr><td>2</td><td>Passive drip rate scales roughly with element count: ~220 mL/min at 2 elements, ~330 mL/min at 3, ~440 mL/min at 4 — always far slower than the ~2 L/min fill rate.</td></tr>
   <tr><td>3</td><td>Chamber diameter (21.6 cm) gives roughly 366 mL per cm of depth in either chamber — the conversion for turning a probe reading into litres once calibrated.</td></tr>
   <tr><td>4</td><td>Probe diaphragm clearance of 10 to 15 mm means the bottom 10 to 15 mm of each chamber reads as zero — about 4 to 5 cL, and below the spigot on the lower chamber anyway. Not worth chasing by mounting lower.</td></tr>
   <tr><td>5</td><td>0.2% F.S. on a 0–1 m probe is ±2 mm anywhere in the range, so a chamber only 25 cm deep costs nothing in accuracy. The dominant error is the diaphragm's mounting height, which is why it has to be rigid.</td></tr>
-  <tr><td>6</td><td>The float switch is the only stop outside the firmware, and there is exactly one. On the rev G board its NC contact is the coil supply for both relays (J5, <code>FLOAT_OUT</code>), so lifting it drops K1 and K2 whatever the ESP32 is doing, and K1 falls back to the contact feeding the valve's close wire. A future solenoid on J9 OPEN loses power at the same moment. See HANDOVER.md, "The float interlock".</td></tr>
+  <tr><td>6</td><td>The float switch is the only stop outside the firmware, and there is exactly one. On the rev G board its NC contact is the coil supply for both relays (J5, <code>FLOAT_OUT</code>), so lifting it drops K1 and K2 whatever the ESP32 is doing, and K1 falls back to the contact feeding the valve's close wire. The backup solenoid on J9 OPEN loses power at the same moment. See HANDOVER.md, "The float interlock".</td></tr>
 </table>
 
 <footer>
-  Companion to BOM.md (what to buy), NETLIST.md (the carrier board, net by net) and
-  HANDOVER.md (project state and the fill logic). This document is the physical and
-  plumbing picture — where things sit, not how they are wired.
+  Companion to BOM.md (what to buy), PLUMBING.md (pipe, threads and fittings),
+  NETLIST.md (the carrier board, net by net), ASSEMBLY.md (how the board was built) and
+  HANDOVER.md (project state and the fill logic). This document is the physical picture —
+  where things sit, not how they are wired.
   <br><br>
-  Corrected in this revision (3 Oct 2026, late evening): lid holes three to four. The
-  lower probe's cable crosses the upper chamber and leaves through its own lid gland;
-  drawing, lid table, spacing and slack notes updated.
+  Corrected in this revision (26 Oct 2026): board 1 assembled and power tested; buck
+  soldered without a socket. Backup solenoid measured (coil 34 Ω, about 0.7 A, F3 now the
+  1.1 A part) and confirmed direct acting; its DIN plug has a polarity sensitive LED. The
+  right-wall hole now carries the solenoid gland instead of a blanking plug. Fittings:
+  Sanivesk from Gamma first. Solenoid cable added to the drawing.
+  <br><br>
+  16 Oct 2026: restrictor arrived with a 90° body and now
+  comes first after the shutoff, making the vertical turn, ahead of the flow sensor
+  (reverses 3 Oct; reasoning in the water path note). Drawing redrawn to match, with the
+  supply running horizontally into the restrictor. Thread ends per component recorded:
+  shutoff and flow sensor male, restrictor, valve and solenoid female, all G½. MLCP pipe
+  between every component with a gasket joint at each end; the flat-face unions of 3 Oct
+  are dropped. New "Joints and fittings" section pointing to PLUMBING.md. Backup solenoid
+  arrived, goes in with the first build. Lid arrived 10 Oct, 75 mm float chosen. Rev G boards arrived.
+  K factor to be calibrated installed. Materials section clarified for KIWA brass
+  fittings.
+  <br><br>
+  3 Oct 2026, late evening: lid holes three to four. The lower probe's cable crosses the
+  upper chamber and leaves through its own lid gland; drawing, lid table, spacing and
+  slack notes updated.
   <br><br>
   Earlier the same evening: drawing labels fixed. B1 to B3 now
   identified as Black Berkey elements (B3 planned). The float switch label sits beside the

@@ -14,15 +14,16 @@ This project does the refilling: two sensors watch the water level in both
 chambers, a motorised valve opens the tap water supply when the filter is
 running low, and a flow meter counts how much water goes in.
 
-> ### Status, October 2026: designed, not yet filling
+> ### Status, late October 2026: board built, not yet filling
 >
-> The level sensing works and is verified in water. The fill logic is written
-> but not yet flashed, and stays disabled until the probes are mounted and
-> calibrated. A custom carrier board (revision G) with the relays, fuses and
-> transceiver on it is ordered. The water side is being plumbed while the board
-> is on the way. If you want a finished appliance, this is not it yet. If you
-> are building something similar, the design notes and the list of things that
-> went wrong are useful today.
+> The level sensing works and is verified in water. The custom carrier board
+> (revision G) is assembled and power tested; the next step is flashing it and
+> testing relays, Modbus and the flow sensor on the board. The fill logic is
+> written, switched to the board's pin settings, and stays disabled until the
+> probes are mounted and calibrated. The water side waits for fittings. If you
+> want a finished appliance, this is not it yet. If you are building something
+> similar, the design notes and the list of things that went wrong are useful
+> today.
 
 ---
 
@@ -60,22 +61,32 @@ destroy by accident. Swap the two relay output wires and everything still works
 perfectly during testing, while the valve now sits open every time the system
 fails.
 
+A **backup solenoid valve** sits directly after the motorised valve and is
+powered together with the valve's open winding. It snaps shut within a second
+of every stop, while the motorised valve takes 10 to 15 seconds to close behind
+it.
+
 A **float switch** in the lid of the top chamber is the last line of defence.
 Its contact is the power supply for both relay coils. If water ever lifts it,
-both relays drop and the valve drives shut, with the ESP32 playing no part.
+both relays drop, the valve drives shut and the solenoid closes, with the
+ESP32 playing no part.
 
 ---
 
 ## Water path
 
-supply → manual shutoff → **flow sensor** → flow restrictor → motorised valve
-→ outlet above the water line in the top chamber
+supply → manual shutoff → flow restrictor (90° body) → **flow sensor** →
+motorised valve → backup solenoid → outlet above the water line in the top
+chamber
 
 The flow sensor sits **before** the valve on purpose. Turbine flow sensors need
 water pressure behind them to read well. After the valve, the pipe would drain
 into the filter between fills and the sensor would start every fill dry. Before
 it, the sensor is always full, and any flow while the valve is closed means the
 valve is leaking through.
+
+Short lengths of multilayer pipe join every component, with a flat EPDM gasket
+at each joint and drinking water certified (KIWA) fittings only.
 
 ---
 
@@ -85,13 +96,15 @@ valve is leaking through.
 |---|---|---|
 | ESP32 DevKit (ESP-WROOM-32) | The small WiFi computer running everything | Working |
 | 2 × QDY30A-B level probes | Hydrostatic depth sensors, 0 to 1 m range, RS-485 | **Working, verified in water** |
-| RS-485 transceiver | MAX485 module on the breadboard; THVD1406 at 3.3 V on the carrier board | Breadboard working |
+| RS-485 transceiver | THVD1406 at 3.3 V on the carrier board; MAX485 module on the breadboard | Breadboard working, board version to test |
 | YF-B1-S flow sensor, stainless | Counts litres by spinning a small turbine, about 990 pulses per litre at 2 L/min | Bench tested, calibration pending |
 | Motorised ball valve, stainless body, 24 V | Opens and closes the water supply. 10 to 15 s travel | Bench tested |
-| Adjustable flow restrictor | Holds the fill rate at about 2 L/min | On order |
+| Backup solenoid valve, stainless, 24 V DC, normally closed | Shuts the flow within a second of every stop | In hand, bench checks in progress |
+| Adjustable flow restrictor, 90° body | Holds the fill rate at about 2 L/min | In hand |
 | Float switch, stainless | Hardware overfill interlock in the top chamber's lid. One fitted | Bench tested |
-| Replacement lid for the top chamber | Stainless, drilled with four holes: both probe cables, the water inlet and the float switch | On order |
-| Carrier board, revision G | ESP32 socket, transceiver, 5 V buck, both relays with drivers, flyback diodes, three resettable fuses | Ordered |
+| Replacement lid for the top chamber | Stainless, to be drilled with four holes: both probe cables, the water inlet and the float switch | In hand |
+| Carrier board, revision G | ESP32 socket, transceiver, 5 V buck, both relays with drivers, flyback diodes, three resettable fuses | **Assembled and power tested** |
+| Printed enclosure | Screwless snap fit box, 136.5 × 99 × 27.7 mm, all cables through the top wall | **Printed and fitted; reprint with thicker walls and lid** |
 | 24 V DC power supply | The only supply. Everything runs from one rail | Working |
 
 A **hydrostatic probe** measures water depth by sensing the pressure of the
@@ -110,8 +123,10 @@ equipment, and **Modbus** is the message format spoken over it. The probes are
 Modbus devices with numbered addresses, so several can share the same pair of
 wires.
 
-Anything that touches the water is stainless steel, EPDM or silicone. Brass
-was rejected because the parts sit upstream of drinking water.
+Anything that touches the water is stainless steel, EPDM or silicone, apart
+from the pipe fittings, which are brass with a drinking water certification.
+Uncertified brass was rejected because the parts sit upstream of drinking
+water.
 
 ---
 
@@ -119,13 +134,18 @@ was rejected because the parts sit upstream of drinking water.
 
 | File | What it covers |
 |---|---|
-| `waterfilter.yaml` | The ESPHome configuration, including the fill logic. Currently correct for the breadboard. |
+| `waterfilter.yaml` | The ESPHome configuration, including the fill logic. Set up for the carrier board. |
 | `HANDOVER.md` | Project state, decisions, the fill logic explained, and the debugging history. Read this before changing anything. |
-| `BOM.md` | Every part, what is owned and ordered, and the plumbing in run order. |
+| `claude/ASSEMBLY.md` | How the carrier board was assembled and tested, and the bring-up steps still to do. |
+| `BOM.md` | Every part, what is owned and what is still to buy. |
+| `claude/PLUMBING.md` | The water run, thread types, sealing and the fitting shortlist. |
 | `claude/NETLIST.md` | The carrier board, net by net, plus the firmware changes for moving from breadboard to board. |
 | `wiring-overview.html` | Wiring reference for the carrier board: cables, valve circuit, float interlock, terminal pin order. Open it in a browser. |
 | `physical-layout.html` | Where the parts physically sit, the water path, the four-hole lid, and how to mount the probes. |
-| `claude/BerkeyEnclosure.FCMacro` | Parametric FreeCAD macro for the printed enclosure. |
+| `claude/BerkeyEnclosure.scad` | Parametric OpenSCAD source for the printed snap fit enclosure. |
+| `claude/check_enclosure.py` | Collision check between the enclosure parts and a model of the board. |
+| `claude/ENCLOSURE.md` | Enclosure design, build steps, history and checks before printing. |
+| `claude/BerkeyEnclosure.FCMacro` | The earlier FreeCAD macro. Retired; kept for the record. |
 | `wiring-plan.md` | Historical breadboard guide. Out of date; kept for the record. |
 
 Start with `HANDOVER.md`.
@@ -139,7 +159,9 @@ Start with `HANDOVER.md`.
    `wifi_ssid`, `wifi_password`, `wifi_bck`, `waterlevel_key` and
    `waterlevel_ota`.
 3. Build the circuit from `wiring-overview.html` and `claude/NETLIST.md`.
-4. Flash: `esphome run waterfilter.yaml`.
+4. Flash: `esphome run waterfilter.yaml`. On the carrier board, do the first
+   flash with the ESP32 lifted out of its sockets and on USB, never with USB and
+   board power together. After that, over the air.
 5. Two level sensors should appear in Home Assistant, reporting centimetres.
    Lower a probe into a bucket and watch the number move.
 6. Leave **Enable filling** off until the probes are mounted and zeroed.
@@ -187,22 +209,21 @@ Condensed from `HANDOVER.md`, in case any of it saves you an evening.
   travel. Every timer that assumes otherwise (no-flow grace, how long to keep
   the open circuit powered, when to start checking for leaks) fires in the
   middle of the travel.
+* **Measure every load before sizing its fuse.** The backup solenoid's coil
+  turned out to draw about 0.7 A, more than the 0.5 A fuse it was planned for.
 
 ---
 
 ## Open items
 
-* Plumb the water side as parts arrive.
+* Flash the carrier board and test relays, Modbus and the flow sensor on it.
+* Plumb the water side once the fittings are bought.
 * Calibrate the flow sensor against a kitchen scale, at the real fill rate.
 * Re-time the valve under water pressure.
 * Drill the lid (four holes), mount the probes and calibrate their zero points.
-* Assemble and bring up the carrier board, then move the firmware from the
-  breadboard settings to the board settings.
-* Print the enclosure.
+* Reprint the enclosure in PETG with the 2.0 mm walls and lid.
 
-Deliberately deferred to a version 2: a floor leak sensor, and a backup
-solenoid valve directly after the motorised valve, switched together with its
-open winding. The solenoid itself was bought on 9 Oct 2026.
+Deliberately deferred to a version 2: a floor leak sensor.
 
 ---
 
