@@ -324,7 +324,7 @@ All are fixed in the current `waterfilter.yaml`:
 
 ## The fill logic
 
-Written, not yet flashed. The whole thing reduces to one invariant:
+Flashed and running since 27 Oct; `enable_filling` still off. The whole thing reduces to one invariant:
 
 ```
 allowed_cm = (lower_full - lower_now) - upper_now - safety_margin
@@ -431,8 +431,8 @@ physically and immediately.
 | `0x0000` | Slave address, writable FC06 | |
 | `0x000F` | Save to user area, write 0 FC06 | |
 
-UART: **9600 baud, 8N1.** `force_new_range: true` is mandatory on every
-sensor.
+UART: **9600 baud, 8N1.** `reuse_previous_range: false` (formerly
+`force_new_range: true`) is mandatory on every sensor.
 
 ---
 
@@ -443,9 +443,10 @@ sensor.
 - **Relays, drivers and flyback diodes on the carrier board** (revision G). One board, clean cables in and out.
 - **Flow restriction is a separate adjustable part**, not partial valve
   opening.
-- **Restrictor, then flow sensor, both upstream of the valve** (16 Oct),
-  so the sensor never drains.
-- **Gasket seal at every plumbing joint, KIWA fittings only** (16 Oct).
+- **Flow sensor upstream of the valves, restrictor last** (8 Nov), so
+  the sensor never drains and the solenoid gets a straight horizontal run.
+- **Loctite 55 on every thread, KIWA fittings only** (31 Oct, replaces
+  the 16 Oct gasket plan).
 - **Fill volume is bounded by the lower chamber's headroom.**
 - **Stainless over brass** for anything wetted.
 - **3.3 V transceiver** instead of a 5 V part with level shifting.
@@ -471,9 +472,9 @@ sensor.
 
 See `physical-layout.html` and `PLUMBING.md`. In summary:
 
-- **Water path**: supply → shutoff → **restrictor (90°)** → **flow
-  sensor** → valve → backup solenoid → lid inlet. MLCP pipe between every
-  component, gasket at every joint.
+- **Water path, as built 22 Nov**: supply → shutoff → **flow sensor** →
+  ball valve → backup solenoid → **restrictor (90°, turns down)** → lid
+  inlet. MLCP pipe between every component, Loctite 55 on every thread.
 - **Lower probe**: cable gland only, M16 × 1.5, 304 stainless, EPDM. **This
   port is wet** — gland body and flange O-ring on the **upper** side,
   locknut below. Its cable then crosses the upper chamber, slightly slack,
@@ -548,6 +549,9 @@ See `physical-layout.html` and `PLUMBING.md`. In summary:
 ---
 
 ## Companion documents
+
+Status notes below are as of late October; `claude/ASSEMBLY.md` has the
+current state.
 
 - `claude/ASSEMBLY.md` — **new 26 Oct, start here for the board.**
   Assembly and power test record, changes from the design, solenoid
