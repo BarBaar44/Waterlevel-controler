@@ -17,7 +17,10 @@ assembled and power tested. F3 fitted as the 1.1 A part (solenoid coil
 34 Ω). Buck soldered directly, no socket.** Assembly record in
 `claude/ASSEMBLY.md`. **Updated 4 Nov 2026: enclosure is now a screwless
 snap fit print from `claude/BerkeyEnclosure.scad`, no inserts or screws;
-details in `claude/ENCLOSURE.md`.** Changes recorded at the bottom.
+details in `claude/ENCLOSURE.md`.** **Updated 27 Nov 2026: plumbed
+with Sanivesk and Loctite 55 (no gaskets), installed and wet; backup
+solenoid fails under pressure and is being replaced.** Changes recorded
+at the bottom.
 
 ---
 
@@ -110,6 +113,12 @@ Carrier PCB rev G, 130 × 80 mm, 2 layer, 1.6 mm, lead-free HASL,
 
 | Part | Qty | Note |
 |---|---|---|
+| **Backup solenoid, replacement** | 1 | Stainless, NC, G½, 24 V DC, EPDM, **0 bar minimum (direct or semi-direct)**. Leading candidate JP Fluid Control ST-SA012S080E-024DC (Tameson). Coil current must fit F3 (1.1 A) |
+| PTC 1812L110/33MR, C142747 | 2 | **For board 2** (F2 and F3), next LCSC order |
+| PTC, 1812, **1.5 A hold**, 30 V or more | 1 or 2 | **Only if F2 runs hot or trips** during wet fills. Same footprint |
+| EPDM flat gaskets ½" | | Not needed any more (Loctite 55). Buy on AliExpress if ever wanted |
+
+---|---|---|
 | **Plumbing fittings, 16 × 2 MLCP to G½** | 10× Sanivesk Schroefbus 16x2 × 1/2" (Gamma 205118), 7× G½ male × male nipple | **Sanivesk at Gamma since 20 Oct** (klima.pt RTM: 2 to 6 weeks). In-store checks in `PLUMBING.md`. RTM stays the fallback |
 | EPDM flat gaskets ½\", drinking water | about 20 | One per joint plus spares. `PLUMBING.md` |
 | Cable gland, M16 × 1.5, 304 stainless, EPDM | **3 needed, 2 ordered** | One for the lower chamber port in the upper chamber's base, two in the lid. **Order one more** (3 Oct) |
@@ -300,15 +309,19 @@ under the board (must stay under the 3 mm standoffs). Full list in
 
 ## Plumbing
 
-**Moved to `PLUMBING.md` (16 Oct).** In short: supply → shutoff →
-restrictor (90°) → flow sensor → ball valve → backup solenoid → lid
-inlet, MLCP pipe between every component, all threads G½, a flat EPDM
-gasket at every joint, KIWA certified fittings only. Fittings: Sanivesk
-at Gamma (since 20 Oct), Uponor RTM from klima.pt as the fallback.
+**Moved to `PLUMBING.md` (16 Oct).** As built (22 Nov): supply →
+shutoff → flow sensor → ball valve → backup solenoid → restrictor (90°,
+turns down) → lid inlet, MLCP pipe between every component, all threads
+G½, Loctite 55 on every thread, Sanivesk (KIWA) fittings from Gamma.
 
 ---
 
 ## Backup solenoid (first build, ordered 9 Oct, arrived 16 Oct)
+
+> **22 Nov 2026: this unit fails under mains pressure** (opens briefly,
+> then stays shut with 23 V on the coil). Refund requested, replacement
+> in "Still to buy". Position, wiring and the reasoning below carry over
+> to the replacement.
 
 **Ordered 9 Oct 2026, arrived 16 Oct:** AliExpress stainless NC
 solenoid, "2W series", ½\" (DN15), **DC24V, NBR seal**, about €25.59.
@@ -377,8 +390,17 @@ is the one holding pressure at rest. Refit afterwards.
 
 ## Open
 
+Current list in `claude/ASSEMBLY.md`, "Next session". Parts side:
+
 | Item | Status |
 |---|---|
+| **Replacement backup solenoid** | Choose and order; check coil current against F3 |
+| **Current at DC2 during a wet fill** | F2 margin |
+| **Restrictor setting and K factor** | Installed; calibration mode in the yaml |
+| **Re-time the valve close under pressure** | 11 s dry |
+| Board 2 | Two more C142747 needed |
+
+---|---|
 | **Bring-up of board 1** | Flash, relay test, Modbus, flow sensor, J9. `ASSEMBLY.md` |
 | **Current at DC2 on the first wet fills** | F2 margin |
 | **Buy the plumbing fittings** | Sanivesk at Gamma, `PLUMBING.md` |

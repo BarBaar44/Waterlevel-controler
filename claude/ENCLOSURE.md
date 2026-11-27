@@ -62,7 +62,8 @@ FLOW, FLOAT, VALVE+SOL above the glands and 24V beside DC2 (2.6 mm),
 
 | Material | Use |
 |---|---|
-| **PETG** | **final print.** Arm strain about 2.5 %, fine in PETG |
+| **ABS** | **final print (chosen 8 Nov, instead of PETG)** |
+| PETG | fine too. Arm strain about 2.5 % |
 | ASA | possible, but 2.5 % strain is at its limit; arms may crack |
 | PLA | fit test only |
 
@@ -126,7 +127,7 @@ C4 13 at X 54 to 62, TP1 and SB2 8.5, leads under the board 2.5.
 
 | Item | Notes |
 |---|---|
-| Reprint | PETG with 2.0 walls and lid, M16 at J9. Slicer: 3 wall loops so the walls print solid |
+| Reprint | ABS with 2.0 walls and lid, M16 at J9. Slicer: 3 wall loops so the walls print solid |
 
 ---
 

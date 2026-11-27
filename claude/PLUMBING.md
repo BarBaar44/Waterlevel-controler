@@ -1,5 +1,10 @@
 # Plumbing — Berkey fill controller
 
+> **Built 22 Nov 2026** as in "The run (8 Nov 2026)" below, Sanivesk
+> fittings, Loctite 55. The backup solenoid in the run fails under mains
+> pressure and is being replaced by a 0 bar type (see `ASSEMBLY.md`).
+> The fitting shortlist further down is kept as history.
+
 Water side only. Electrical parts are in `BOM.md`. Updated
 **16 Oct 2026**: restrictor and backup solenoid arrived, run reordered
 around the 90° restrictor, gasket sealing chosen for every joint,
@@ -282,6 +287,10 @@ On arrival, still to do: **scratch test** inside a port (plated brass
 shows yellow), check the **flow arrow**, confirm G not NPT.
 
 ## Backup solenoid
+
+**22 Nov: fails under mains pressure, being replaced.** Any replacement
+must open at 0 bar (direct or semi-direct), because the restrictor
+after it leaves almost no pressure drop across it while filling.
 
 **Arrived 16 Oct.** Female G½ both ends. Electrical spec, wiring and
 the full arrival checklist are in `BOM.md`, "Backup solenoid". Water

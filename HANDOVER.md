@@ -2,15 +2,17 @@
 
 Continuation notes for picking this project up in a new chat.
 
-**State, 28 Oct 2026: rev G board 1 brought up and tested.** Flashed
-over OTA (ESP-IDF, shared packages, OTA encryption), relays and float
-cutout, Modbus with both probes, flow sensor and the backup solenoid on
-J9 all pass. Two dry socket joints (U1.8, U1.9) found and fixed on the
-way. Still to test: the valve on J9, dry run, plus the current at DC2.
+**State, 27 Nov 2026: installed and wet, automatic filling still off.**
+Plumbed 22 Nov, all field devices connected, first wet fill 23 Nov ended
+by the float at upper 17.6 cm. Chamber levels measured and set in
+`waterfilter.yaml`. The backup solenoid fails under mains pressure and
+is being replaced. Left: new solenoid, restrictor, flow calibration,
+valve re-time, wet power loss test, then `enable_filling` on.
 
-**For the board, start in `claude/ASSEMBLY.md`**: test record, the
-socket joint fault, solenoid polarity, firmware state and the next
-steps. It wins wherever another document disagrees.
+**Current state and next steps live in `claude/ASSEMBLY.md`**, which
+wins wherever another document disagrees. The dated sections below
+(Sep to early Nov) are the decision history; their "next session" and
+"open" lists are superseded by ASSEMBLY.
 
 Probe addressing, settled: **address 1 = upper chamber, address 2 =
 lower chamber.** Label the physical units. See "The addressing trap".
@@ -26,7 +28,7 @@ lower chamber.** Label the physical units. See "The addressing trap".
 | **Backup solenoid** | Label says 0 MPa minimum, so direct acting: fine behind the restrictor. DIN plug has a built-in LED, so it is **polarity sensitive**; + still to identify (method in `ASSEMBLY.md`) |
 | **Firmware** | `waterfilter.yaml` is the PCB version: no `inverted` on GPIO25/26, no `pullup` on GPIO33, no `flow_control_pin`. Not flashed |
 
-## Next session: start here (updated 26 Oct 2026)
+## Next session as of 26 Oct 2026 (history, superseded by ASSEMBLY.md)
 
 ### Board bring-up (detail in `ASSEMBLY.md`)
 

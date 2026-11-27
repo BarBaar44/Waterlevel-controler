@@ -1,3 +1,7 @@
+> **Historical.** This is the breadboard guide from September 2026 and
+> is out of date. The build now runs on the rev G carrier board: see
+> `claude/NETLIST.md`, `wiring-overview.html` and `claude/ASSEMBLY.md`.
+
 # Wiring plan — two-tank water filter controller
 
 A build guide written for someone who is comfortable with a screwdriver but not

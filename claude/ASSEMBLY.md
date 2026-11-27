@@ -1,16 +1,45 @@
 # Rev G board: assembly record and next session
 
-**Start the next chat here.** If anything in HANDOVER, BOM or NETLIST
+**Start here for the current state.** If anything in HANDOVER, BOM or NETLIST
 disagrees with this file, this file wins.
 
-## State, 29 Oct 2026, evening
+## State, 27 Nov 2026
+
+**Installed and wet, automatic filling still off.** Plumbing done
+(22 Nov), both probes, the float switch, the ball valve and the backup
+solenoid connected in the final install. First wet fill 23 Nov: the
+float cut it off at upper 17.6 cm, about 2 cm below the rim. Running
+with 2 filter elements (3 later).
+
+**Backup solenoid (2W-160-15) is unreliable under mains pressure.** It
+clicks with no pressure, opens briefly on the pipe, then stays shut with
+23 V on its coil. Cleaning helped for a few runs only. Refund requested.
+Replacement not yet chosen; leading candidate JP Fluid Control
+ST-SA012S080E-024DC (stainless, EPDM, semi-direct). Testing continues
+with the current one meanwhile.
+
+**Next: see "Next session, in order" below.**
+
+## Wet test record, 22 and 23 Nov
+
+| Item | Result |
+|---|---|
+| Probes in the final install | Both answer, readings plausible |
+| First wet fill | Filled the upper chamber; float cutout stopped it, about 2 cm below the rim. Float height is right |
+| Upper at float trip | **17.6 cm** |
+| Lower overflow | **19.0 cm** (overflowed once on purpose, no view into the lower chamber) |
+| Lower empty | **−0.4 cm** |
+| Config | `lower_full_cm` 18.0, `upper_full_cm` 17.0, `fill_below_cm` 3.0, `safety_margin_cm` 3.5 |
+| Backup solenoid | Fails under pressure (above) |
+
+## State, 29 Oct 2026, evening (history)
 
 **Board 1 dry bench work complete.** Flashed (OTA, ESP-IDF), relays,
 float cutout, Modbus with both probes, flow sensor, backup solenoid and
 ball valve on J9, all firmware aborts and a 5 minute hold all pass.
 Board 2: parts in hand, not assembled.
 
-**Next: plumbing, then the wet tests** (below, "Next session").
+Plumbing and the first wet tests followed on 22 and 23 Nov (above).
 
 ## Test record
 
@@ -139,8 +168,12 @@ is near 0.9 A. Coil current drops as it warms, which helps.
 
 ## Backup solenoid, findings
 
-- Label: DC24V, operating pressure from **0 MPa** → direct acting, fine
-  behind the 2 L/min restrictor
+**22 Nov: fails under mains pressure, being replaced** (see State). The
+"0 MPa" on the label did not hold up in practice. The notes below are
+from the bench and still apply to the wiring of any replacement.
+
+- Label: DC24V, operating pressure from **0 MPa** → read as direct
+  acting
 - Coil 34 Ω (sets F3, above)
 - **Manual (Acarps, 28 Oct): horizontal pipe run, coil upright.** It
   also recommends an 80 to 100 mesh filter upstream; not fitted (Dutch
@@ -186,20 +219,25 @@ is near 0.9 A. Coil current drops as it warms, which helps.
 
 ## Next session, in order
 
-1. **Plumbing** (Sanivesk, solenoid in a horizontal stretch, coil
-   upright), stainless body swap, flush the run
-2. **Restrictor to 2 L/min**, then K factor installed (1 to 2 L into a
-   jug on a scale, three runs). Set `pulses_per_litre` and
-   `expected_flow_lpm`
-3. **Re-time the valve** under pressure (dry: 11 s)
-4. **Wet power loss:** pull DC2 mid fill, confirm the flow stops
-   (solenoid)
-5. **Probe zeroing** with two weighed 2 L additions; set
-   `lower_full_cm`, `upper_full_cm`, `fill_below_cm`. Only then
-   `enable_filling` on
-6. Final field wiring with ferrules; decide the J9 colour splice
-7. Enclosure print (measure DC2's height)
-8. Board 2, with the socket-pin beep check before first power
+1. **Replace the backup solenoid** with a stainless 0 bar type (direct
+   or semi-direct; the restrictor sits after it, so a pilot type will
+   not stay open). Check its coil current against F3 (1.1 A), its flow
+   arrow, and fit it coil upright
+2. **Restrictor to about 2 L/min** with calibration mode (header of
+   `waterfilter.yaml`): one run fully open for the unrestricted rate,
+   then close step by step until "Calibration steady flow" reads 2.0
+3. **K factor:** three 60 s runs into a bucket on a tared scale, average
+   "Calibration pulses per litre". Set `pulses_per_litre` and
+   `expected_flow_lpm`, reflash
+4. **Re-time the valve** under pressure (dry: 11 s). Revisit
+   `safety_margin_cm`, `no_flow_grace_ms`, `valve_travel_hold`
+5. **Wet power loss:** pull DC2 mid fill, confirm the flow stops
+6. **Current at DC2** during a fill (F2 margin, expect about 0.8 A)
+7. Only then **`enable_filling` on**
+8. Later: upper and lower mL per cm (the elements take space in the
+   upper chamber), third filter element, `safety_margin_cm` towards 2.0
+   once the new solenoid has proven itself, board 2 with the socket pin
+   beep check before first power
 
 ## Tools on the bench
 

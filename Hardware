@@ -1,10 +1,10 @@
-- ESPHome device: ESP32 DevKit on the rev G carrier board (board 1 assembled and power tested 26 Oct 2026, not yet flashed)
-- 2x Hydrostatic water level sensors (QDY30A-B, RS-485/Modbus)
+- ESPHome device: ESP32 DevKit on the rev G carrier board, running in the final install
+- 2x Hydrostatic water level sensors (QDY30A-B, RS-485/Modbus), address 1 upper, 2 lower
 - Manual shutoff ball valve, male G½ both ends
-- Adjustable flow restrictor, 90° body, female G½ both ends, set to about 2 L/min, first after the shutoff
-- Hall effect water flow sensor (YF-B1-S, stainless, male G½ both ends), directly after the restrictor
+- Hall effect water flow sensor (YF-B1-S, stainless, male G½ both ends), directly after the shutoff
 - Stainless 2 way motorised ball valve, 24 V, fail closed, female G½ both ends
-- Backup solenoid, stainless NC, ½", 24 V DC, direct acting, coil 34 Ω (about 0.7 A), female G½ both ends, directly after the ball valve, fitted in the first build
+- Backup solenoid, NC, ½", 24 V DC, female G½ both ends, directly after the ball valve. First unit fails under mains pressure; replacement must open at 0 bar (direct or semi-direct)
+- Adjustable flow restrictor, 90° body, G½ female one side and male the other, last in the run, set to about 2 L/min
 - Float switch (75 mm stem) in the upper chamber lid as a hardware interlock
-- RS-485 transceiver (THVD1406 on the board, MAX485 on the breadboard)
-- 16 × 2 MLCP pipe between every component, gasket sealed, KIWA fittings (Sanivesk first choice, see PLUMBING.md)
+- RS-485 transceiver: THVD1406 on the board
+- 16 × 2 MLCP pipe between every component, Sanivesk (KIWA) fittings, Loctite 55 on every thread (see claude/PLUMBING.md)
