@@ -1,11 +1,11 @@
 // Berkey fill controller: screwless snap fit enclosure for the rev G board
 // (130 x 80 mm). OpenSCAD 2021.01 or newer.
 //
-// Replaces claude/BerkeyEnclosure.FCMacro (3 Nov 2026).
+// Replaces the earlier FreeCAD macro (history/BerkeyEnclosure.FCMacro).
 // 4 Nov 2026: first print good but a bit fragile. Walls and lid 1.6 -> 2.0.
 // 7 Nov 2026: J9 (VALVE+SOL) hole M12 -> M16, same as the probe holes.
 //
-// Board coordinates follow claude/NETLIST.md section 3: mm from the board's bottom left
+// Board coordinates follow history/NETLIST.md section 3: mm from the board's bottom left
 // corner, X right, Y up, EasyEDA top view. World origin is the outside
 // bottom left corner of the base. All field cables leave through the top
 // (cable side) wall, DC2 through the right wall.
