@@ -43,7 +43,7 @@ Designed in EasyEDA Pro. Fabrication files (Gerbers, schematic PDF) go in
 
 All screw terminals have 5.08 mm pitch. Pin 1 of J2, J3, J4 and J9 is on the
 **right** when you look at the board with the terminals at the top; the
-silkscreen labels are what to go by.
+silkscreen labels are what to go by, **except on J4** (see below).
 
 | Terminal | Device | Pin 1 | Pin 2 | Pin 3 | Pin 4 |
 |---|---|---|---|---|---|
@@ -53,6 +53,12 @@ silkscreen labels are what to go by.
 | J5 | Float switch | +5 V out | FLOAT_OUT back | | |
 | J9 | Valve and solenoid | OPEN | CLOSE | COM (GND) | |
 | DC2 | 24 V in | barrel 5.5 × 2.1, centre positive | | | |
+
+> **J4 silkscreen error (rev G).** The labels for GND and the signal are
+> swapped: the screw printed **SIG** is GND (pin 2) and the screw printed
+> **GND** is the signal (pin 3). The copper matches the table above. Wire
+> by function, and check before wiring: the screw printed SIG beeps to TP1
+> GND. Wired by the print, the sensor has no ground and counts nothing.
 
 | TP1 test header | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|

@@ -44,11 +44,17 @@ both cables at both ends: the two probes look identical.
 
 ### J4: flow sensor
 
-| Terminal pin | Sensor wire |
-|---|---|
-| 1 (VCC) | red |
-| 2 (GND) | black |
-| 3 (SIG) | yellow |
+**The rev G silkscreen has SIG and GND swapped on J4.** Wire by this table,
+not by the print:
+
+| Screw as printed | Really | Sensor wire |
+|---|---|---|
+| VCC | pin 1, +5 V | red |
+| SIG | pin 2, **GND** | black |
+| GND | pin 3, **signal** | yellow |
+
+Check before wiring, power off: the screw printed SIG beeps to TP1 GND.
+Wired by the print, water flows but the flow sensor counts 0 pulses.
 
 The sensor's own JST plug can stay; extend the cable on the board side of it.
 

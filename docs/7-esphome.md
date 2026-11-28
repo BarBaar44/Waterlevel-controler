@@ -107,7 +107,7 @@ elements, so measure them ([8-commissioning.md](8-commissioning.md)).
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `expected_flow_lpm` | 2.0 | Your measured fill rate after setting the restrictor |
+| `expected_flow_lpm` | 2.1 | Your measured fill rate after setting the restrictor (2.1 is the author's) |
 | `timeout_factor` | 1.3 | Slack on the expected duration |
 | `valve_travel_s` | 20 | Added for the opening travel |
 | `max_fill_seconds` | 300 | Hard ceiling |
@@ -121,7 +121,7 @@ safe direction, and a sign to recalibrate.
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `pulses_per_litre` | 990 | Flow sensor K factor. **Start value; calibrate** |
+| `pulses_per_litre` | 935 | Flow sensor K factor, the author's unit calibrated installed at 2.1 L/min. **Calibrate yours** |
 | `cal_settle` | 15s | Calibration skips this long (the valve opening) before timing |
 
 ### Identity
