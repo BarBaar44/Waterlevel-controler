@@ -58,7 +58,8 @@ without the probes. Point the outlet pipe into a bucket on a **tared** kitchen
 scale.
 
 1. Set "Calibration run time" (default 30 s). Watch the bucket size: fully
-   open, 30 s plus valve travel can be about 6 L.
+   open (5.75 L/min on the author's build), 30 s plus valve travel is about
+   4 L.
 2. Press **Calibration run**. The valve opens, the controller waits
    `cal_settle` (15 s) for the opening travel, times the window, then closes.
 3. When "Calibration active" goes off, weigh **all** the water and enter the
@@ -75,6 +76,13 @@ The order:
 3. Three runs of **60 s** at that setting. Average the K factor.
 4. Put the average K into `pulses_per_litre` and the steady flow into
    `expected_flow_lpm`. Reflash.
+
+Weigh on a scale with 1 g resolution. A bathroom scale's 0.1 kg steps put
+several percent of scatter on K for a 3.5 L run. With a small kitchen
+scale, pour the bucket out and weigh it in portions, writing each down.
+Enter the weight after the run: starting a run resets it to 0. The
+restrictor can also be set in one longer run: close it slowly while
+watching "Flow rate", then mark its position.
 
 If the K values scatter a lot at 2.0 L/min, 2.5 L/min sits more comfortably
 inside the sensor's accurate range, at the cost of about 125 mL more

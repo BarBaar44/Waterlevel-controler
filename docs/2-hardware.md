@@ -73,7 +73,7 @@ above its diaphragm, so the height of the diaphragm is its zero point.
 | Wires | **red** +, **black** GND, **yellow** signal |
 | Output | Internal pull-up: idles at 5 V, pulses towards 0 V. The board divides it to 3.3 V |
 | Pulse rate | f (Hz) = 18 × Q (L/min) − 3, ±3 % from 2 to 6 L/min |
-| Pulses per litre | 1080 − 180/Q, about **990 at 2 L/min**. Start value only: calibrate installed ([8-commissioning.md](8-commissioning.md)) |
+| Pulses per litre | 1080 − 180/Q gives about 990 at 2 L/min. The author's unit calibrated installed at **935 at 2.1 L/min** (about 1073 at 5.75 L/min). Calibrate yours ([8-commissioning.md](8-commissioning.md)) |
 | Direction | Arrow on the body, with the flow |
 | Rating | Built for mains pressure, which it holds permanently in this design |
 
