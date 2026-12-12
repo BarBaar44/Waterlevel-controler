@@ -98,7 +98,7 @@ elements, so measure them ([8-commissioning.md](8-commissioning.md)).
 | Setting | Value | Meaning |
 |---|---|---|
 | `safety_margin_cm` | 3.5 | Kept free in the **lower** chamber, which has no hardware cutout |
-| `upper_margin_cm` | 2.0 | Kept free in the upper chamber. Covers the overshoot with the ball valve alone (11 s) plus the 5 s probe poll: about 1.9 cm at 2.1 L/min and 290 mL per cm. The float stands behind it |
+| `upper_margin_cm` | 0.5 | Kept free in the upper chamber. A normal stop (solenoid closing, up to 5 s probe poll) overshoots about 0.85 cm and stays under the float. If the solenoid fails, the ball valve alone overshoots about 1.9 cm and the float ends the fill: a deliberate choice for a full chamber |
 | `min_fill_cm` | 2.0 | No fill smaller than this |
 | `probe_stale_ms` | 60000 | A probe silent this long counts as missing |
 | `no_flow_grace_ms` | 25000 | Abort if no flow this long after opening. **Must exceed the valve travel** |
