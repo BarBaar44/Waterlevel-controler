@@ -85,8 +85,9 @@ Everything you may need to tune is in the `substitutions:` block at the top.
 
 | Setting | Value here | Meaning | How to set it |
 |---|---|---|---|
-| `ml_per_cm` | 366 | Water per cm of depth | π × r² for your chamber; 21.6 cm diameter gives 366 |
-| `lower_full_cm` | 18.0 | Highest the lower chamber may get | Lower probe reading where it overflows, minus at least 1 cm (overflow here: 19.0) |
+| `ml_per_cm` | 366 | Water per cm of depth in the **lower** chamber | π × r² for your chamber; 21.6 cm diameter gives 366 |
+| `upper_ml_per_cm` | 290 | Water per cm in the **upper** chamber, elements included | Run a known volume into the upper chamber (a weighed calibration run) and divide by the rise. 290 here with 2 elements |
+| `lower_full_cm` | 18.5 | Highest the lower chamber may get | Lower probe reading where it overflows, minus at least 0.5 cm (overflow here: 19.0) |
 | `upper_full_cm` | 17.5 | Highest the upper chamber may get | Below the upper probe reading where the float trips (here: 18.2) |
 | `fill_below_cm` | 3.0 | An automatic fill starts when the lower chamber is below this | A little above the lower probe's empty reading (here: −0.4) |
 
@@ -97,7 +98,7 @@ elements, so measure them ([8-commissioning.md](8-commissioning.md)).
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `safety_margin_cm` | 3.5 | Kept free in the **lower** chamber, which has no hardware cutout |
+| `safety_margin_cm` | 2.0 | Kept free in the **lower** chamber, which has no hardware cutout. Covers the fill overshoot (about 0.7 cm normal, 1.5 cm with a stuck solenoid) and flow count error |
 | `upper_margin_cm` | 0.5 | Kept free in the upper chamber. A normal stop (solenoid closing, up to 5 s probe poll) overshoots about 0.85 cm and stays under the float. If the solenoid fails, the ball valve alone overshoots about 1.9 cm and the float ends the fill: a deliberate choice for a full chamber |
 | `min_fill_cm` | 2.0 | No fill smaller than this |
 | `probe_stale_ms` | 60000 | A probe silent this long counts as missing |

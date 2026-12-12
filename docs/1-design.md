@@ -20,7 +20,7 @@ design is mostly about **never overfilling**.
 
 | Chamber | Volume | Diameter | 1 cm of depth |
 |---|---|---|---|
-| Upper | about 7.6 L | 21.6 cm | up to 366 mL (less: the elements take space) |
+| Upper | about 7.6 L | 21.6 cm | about 290 mL with 2 elements (measured; the elements take space) |
 | Lower | about 8.5 L | 21.6 cm | 366 mL |
 
 ---
@@ -35,16 +35,15 @@ chamber.** So the volume you may add is limited by the room left in the
 **lower** chamber, not by the room left in the upper one:
 
 ```
-allowed = (lower_full − lower_now) − upper_now − safety_margin
+allowed mL = (lower_full − lower_now − safety_margin) × lower mL per cm
+           − upper_now × upper mL per cm
 ```
 
 and never more than the room left in the upper chamber
-(`upper_full − upper_now − safety_margin`). Both levels come from the probes,
-in centimetres.
-
-Working in centimetres overestimates the water already in the upper chamber
-(the elements take up space), so the controller underfills slightly. That is
-the safe direction.
+(`upper_full − upper_now − upper_margin`). Both levels come from the probes.
+The sum is done in millilitres because a centimetre holds less in the upper
+chamber (the elements stand in it) than in the lower; the result is shown
+as centimetres of upper level ("Allowed addition").
 
 ## Principle 2: fail closed, in copper
 
