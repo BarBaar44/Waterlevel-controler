@@ -50,6 +50,7 @@ does not. Label the probe immediately.
 | Fill refused | The log line `Refusing: <reason>` says why | |
 | Fill status "waiting - nobody home" | Helper off, or entity id differs from `input_boolean.waterfilter_fill_permitted` | |
 | "Aborted - needs clearing" | An abort latched | Read the reason in the log, fix, then press "Clear abort latch" |
+| "Flow too high, check the restrictor" | Restrictor handle moved open | Set it back to the mark and check with one calibration run |
 | Fills always abort on timeout | Real flow below `expected_flow_lpm` | Recalibrate the flow ([8-commissioning.md](8-commissioning.md)) |
 | "Flow detected with valve closed" | A valve passing, or the leak check running during the closing travel | Check both valves; `valve_travel_hold` must exceed the travel |
 | Float trips during normal fills | `upper_full_cm` too high | Lower it |

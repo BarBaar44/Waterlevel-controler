@@ -182,7 +182,11 @@ substitutions:
                                 # mode (author: 2.10 to 2.14 L/min over
                                 # three runs). Mark the restrictor and
                                 # recalibrate if it moves
-  timeout_factor: "1.3"         # slack on top of the expected duration
+  timeout_factor: "1.5"         # slack on top of the expected duration.
+                                # 1.5 (was 1.3, 12 Dec 2026): the supply
+                                # pipe also feeds other taps, and a dip
+                                # to about 1.7 L/min was seen on 28 Nov.
+                                # 1.3 would abort such a fill
   valve_travel_s: "20"          # opening travel plus margin
   max_fill_seconds: "300"       # hard ceiling whatever the sum says:
                                 # 10.5 L at 2.1 L/min, still below a full
@@ -194,6 +198,15 @@ substitutions:
   # against 3623 g gives 935. The bench formula 1080 - 180/Q (about
   # 990 at 2 L/min) was 6 % high on the author's unit, so calibrate
   # yours. Unrestricted (5.75 L/min) the same unit gave about 1073.
+
+  # --- Flow too high (restrictor drifted open) ------------------------
+  # The restrictor handle turns freely and cannot be locked. More flow
+  # means more overshoot while the valve closes (5.75 L/min fully open
+  # is about 1.4 L over 15 s of travel). Abort when the flow stays above
+  # max_flow_lpm for high_flow_s updates in a row (1 s each), so one
+  # noisy reading cannot trip it. Fills only, not calibration runs.
+  max_flow_lpm: "4.0"
+  high_flow_s: "5"
   pulses_per_litre: "935"
 
   # --- Calibration ----------------------------------------------------
@@ -317,6 +330,11 @@ globals:
     type: bool
     restore_value: no
     initial_value: "false"
+
+  - id: high_flow_count
+    type: int
+    restore_value: no
+    initial_value: "0"
 
   - id: fill_start_ms
     type: uint32_t
@@ -924,7 +942,10 @@ interval:
             return;
           }
 
-          if (!id(fill_active)) return;
+          if (!id(fill_active)) {
+            id(high_flow_count) = 0;
+            return;
+          }
           uint32_t elapsed = millis() - id(fill_start_ms);
 
           // --- Aborts: end the fill AND refuse to restart ------------
@@ -959,6 +980,17 @@ interval:
           if (elapsed > ${no_flow_grace_ms}
               && id(flow_rate).state < 0.1) {
             id(abort_fill)->execute("no flow with valve open");
+            return;
+          }
+          // Restrictor drifted open. Counted per 1 s tick and reset by
+          // any normal reading, so it needs high_flow_s seconds in a row.
+          if (id(flow_rate).state > ${max_flow_lpm}) {
+            id(high_flow_count) += 1;
+          } else {
+            id(high_flow_count) = 0;
+          }
+          if (id(high_flow_count) >= ${high_flow_s}) {
+            id(abort_fill)->execute("flow too high, check the restrictor");
             return;
           }
           // Stop 3. Reaching it means the level and volume stops both
