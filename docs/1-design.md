@@ -126,6 +126,7 @@ and treats anything older than 60 s as missing.
 * either probe stale
 * upper level implausible (far below where the fill started)
 * no flow 25 s after opening (valve or supply problem)
+* flow above 4 L/min for 5 s (restrictor drifted open)
 * flow while both valves are closed (a valve is passing)
 * float tripped
 * time limit reached

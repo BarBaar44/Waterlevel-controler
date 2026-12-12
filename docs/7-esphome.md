@@ -108,7 +108,7 @@ elements, so measure them ([8-commissioning.md](8-commissioning.md)).
 | Setting | Value | Meaning |
 |---|---|---|
 | `expected_flow_lpm` | 2.1 | Your measured fill rate after setting the restrictor (2.1 is the author's) |
-| `timeout_factor` | 1.3 | Slack on the expected duration |
+| `timeout_factor` | 1.5 | Slack on the expected duration. Room for pressure dips when other taps on the same pipe are in use |
 | `valve_travel_s` | 20 | Added for the opening travel |
 | `max_fill_seconds` | 300 | Hard ceiling |
 
@@ -116,6 +116,19 @@ Timeout per fill = allowed litres ÷ `expected_flow_lpm` × 60 × `timeout_facto
 + `valve_travel_s`, never above `max_fill_seconds`. Reaching it is an abort.
 If the real flow is lower than `expected_flow_lpm`, fills abort early: the
 safe direction, and a sign to recalibrate.
+
+### Flow too high
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `max_flow_lpm` | 4.0 | Abort a fill when the flow stays above this |
+| `high_flow_s` | 5 | Seconds in a row above `max_flow_lpm` before the abort |
+
+The restrictor handle cannot be locked. If it drifts open, the overshoot
+while the valve closes grows with the flow, so a fill above about twice the
+calibrated rate is aborted ("flow too high, check the restrictor").
+Calibration runs are not checked, since the unrestricted run is meant to
+exceed it.
 
 ### Flow sensor and calibration
 
