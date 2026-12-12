@@ -87,7 +87,7 @@ Everything you may need to tune is in the `substitutions:` block at the top.
 |---|---|---|---|
 | `ml_per_cm` | 366 | Water per cm of depth | π × r² for your chamber; 21.6 cm diameter gives 366 |
 | `lower_full_cm` | 18.0 | Highest the lower chamber may get | Lower probe reading where it overflows, minus at least 1 cm (overflow here: 19.0) |
-| `upper_full_cm` | 17.0 | Highest the upper chamber may get | Below the upper probe reading where the float trips (here: 17.6) |
+| `upper_full_cm` | 17.5 | Highest the upper chamber may get | Below the upper probe reading where the float trips (here: 18.2) |
 | `fill_below_cm` | 3.0 | An automatic fill starts when the lower chamber is below this | A little above the lower probe's empty reading (here: −0.4) |
 
 These numbers depend on your probe heights and on the number of filter
@@ -97,7 +97,8 @@ elements, so measure them ([8-commissioning.md](8-commissioning.md)).
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `safety_margin_cm` | 3.5 | Kept free in both chambers. Covers the overshoot while the valve closes (about 1.4 cm at 2 L/min without the solenoid) |
+| `safety_margin_cm` | 3.5 | Kept free in the **lower** chamber, which has no hardware cutout |
+| `upper_margin_cm` | 2.0 | Kept free in the upper chamber. Covers the overshoot with the ball valve alone (11 s) plus the 5 s probe poll: about 1.9 cm at 2.1 L/min and 290 mL per cm. The float stands behind it |
 | `min_fill_cm` | 2.0 | No fill smaller than this |
 | `probe_stale_ms` | 60000 | A probe silent this long counts as missing |
 | `no_flow_grace_ms` | 25000 | Abort if no flow this long after opening. **Must exceed the valve travel** |
