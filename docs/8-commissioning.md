@@ -100,7 +100,7 @@ pour by hand.
 3. **Lower full:** let the water drip through until the lower chamber is
    full, or as full as you dare. If you cannot see into it, let it overflow
    once on purpose, with a towel ready, and note the highest reading. Set
-   `lower_full_cm` at least 1 cm below the overflow.
+   `lower_full_cm` at least 0.5 cm below the overflow.
 4. Reflash.
 
 These change with the number of filter elements, and whenever a probe is
