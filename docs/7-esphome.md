@@ -174,6 +174,8 @@ block.
 | Upper chamber level, Lower chamber level | sensor, cm | Probe readings |
 | Flow rate | sensor, L/min | From the flow sensor |
 | Flow total pulses | sensor | Running pulse count |
+| Water filtered total | sensor, L | All water filtered, calibration runs excluded. Kept through reboots and updates |
+| Water since filter change | sensor, L | The same, since "Filters replaced" was last pressed |
 | Allowed addition | sensor, cm | How much a fill may add right now |
 | Fill volume so far | sensor, L | During a fill |
 | Fill status | text | `idle`, `filling`, `calibrating`, `disabled`, `waiting - nobody home`, `aborted - needs clearing` |
@@ -183,6 +185,7 @@ block.
 | Fill now | button | Manual fill. Skips the "lower chamber nearly empty" condition, none of the safety checks |
 | Stop fill | button | Ends a fill as an abort |
 | Clear abort latch | button | Needed after any abort before filling again |
+| Filters replaced | button | Press after fitting new filters: sets "Water since filter change" to 0 |
 | Calibration run time, Calibration water weight | numbers | Calibration inputs |
 | Calibration run | button | Starts a calibration run |
 | Calibration active | binary sensor | On until the valve has fully closed |
